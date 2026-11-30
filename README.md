@@ -1,6 +1,6 @@
 # The Shape of Silence
 
-**An interactive companion to the paper *Computational Approaches to Silence: Modelling Temporal and Interactional Patterns in Psychiatric Interviews* (DH 2027).**
+**An interactive companion to the paper *Computational Approaches to Silence: Modelling Temporal and Interactional Patterns in Psychiatric Interviews* (submitted to DH 2027).**
 
 👉 **Live demo: https://obtic-sorbonne.github.io/shape-of-silence/**
 
@@ -27,7 +27,7 @@ Nothing to install: open `index.html` in a browser (it also works offline), or v
 
 ## Cite
 
-> Alrahabi, M., Lawand, C., Jouvenel, A., Ortega, C., Desclés, J., & Lemey, C. (2027). *Computational Approaches to Silence: Modelling Temporal and Interactional Patterns in Psychiatric Interviews.* Digital Humanities 2027, Galway.
+> Alrahabi, M., Lawand, C., Jouvenel, A., Ortega, C., Desclés, J., & Lemey, C. (2026). *Computational Approaches to Silence: Modelling Temporal and Interactional Patterns in Psychiatric Interviews.* Paper submitted to Digital Humanities 2027 (DH2027), Galway.
 
 ## Credits
 
