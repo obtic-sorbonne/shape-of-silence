@@ -55,7 +55,7 @@ select,.bar>button,.seg button{background:var(--panel);color:var(--ink);border:1
 .grp h3{font-weight:500;font-size:15px;margin:26px 0 6px;letter-spacing:.02em}
 .grp h3 small{color:var(--mute);font-weight:400;margin-left:8px}
 .grid{display:flex;flex-wrap:wrap;gap:4px}
-.clock{width:136px;text-align:center;cursor:pointer;border-radius:12px;padding:4px 0 6px;transition:background .2s}
+.clock{width:152px;text-align:center;cursor:pointer;border-radius:12px;padding:4px 0 6px;transition:background .2s}
 .clock:hover{background:var(--hover)}
 .clock svg{display:block;margin:0 auto}
 .clock div{font-size:11.5px;color:var(--mute);margin-top:-4px}
@@ -89,6 +89,38 @@ header{position:relative}
 footer a{color:var(--s1)}
 h1 a.home{color:inherit;text-decoration:none}
 h1 a.home:hover{opacity:.85}
+.navrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 16px}
+.navrow{flex-wrap:nowrap}
+.fwrap{position:relative;flex:none;padding-bottom:7px}
+#fBtn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:18px;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+#fBtn:hover{border-color:var(--faint)}
+#fBtn.on{color:var(--ink);border-color:var(--s1);box-shadow:0 0 0 1px var(--s1) inset}
+#fBtn .fIc{color:var(--s1)}#fBtn .fCar{font-size:10px}
+#fPop{position:absolute;right:0;top:calc(100% + 2px);z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0006;padding:14px 16px;width:340px;font-size:13px;color:var(--mute)}
+#fPop[hidden]{display:none}
+.fT{color:var(--ink);font-weight:600;margin-bottom:10px}
+.fRow{display:grid;grid-template-columns:118px 1fr auto;align-items:center;gap:8px;margin:8px 0}
+.fRow select{grid-column:2/4;font-size:13px;padding:5px 8px}
+.fRow input[type=range]{width:100%;accent-color:var(--s1);cursor:pointer}
+.fRow output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:50px;text-align:right;font-weight:600}
+.fFoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px}
+#fReset{background:none;border:0;color:var(--s1);font:inherit;font-size:12.5px;cursor:pointer;padding:0}
+@media (max-width:900px){.navrow{flex-wrap:wrap}}
+#fReset[hidden]{display:none}
+.exp{position:relative;margin-left:auto}
+.exp>button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;padding:7px 12px;cursor:pointer}
+.exp>button:hover{border-color:var(--faint)}
+.expMenu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 40px #0005;padding:6px;min-width:280px}
+.expMenu[hidden]{display:none}
+.expMenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-size:13.5px;padding:7px 10px;border-radius:6px;cursor:pointer}
+.expMenu button:hover{background:var(--hover)}
+.expMenu small{display:block;color:var(--mute);font-size:12px}
+.sndc{display:inline-flex;gap:12px;font-size:13px}
+.ctxWrap{display:grid;grid-template-columns:1fr;gap:16px}
+.ctxWrap h2{font:400 22px/1.2 "Iowan Old Style",Georgia,serif;margin:4px 18px 2px}
+.ctxWrap .sub{color:var(--mute);font-size:13px;margin:0 18px 6px}
+.ctxHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-right:14px}
+#ctxBox,#timeBox{padding:10px 0;min-width:0}#ctxCv,#timeCv,#sensCv{display:block}
 @media (max-width:860px){.stage,.profWrap,.countWrap{grid-template-columns:1fr}h1{font-size:40px}}
 </style>
 </head>
@@ -97,14 +129,26 @@ h1 a.home:hover{opacity:.85}
   <button id="theme" aria-label="Toggle light or dark mode">☀ Light</button>
   <div class="titlerow">
     <h1><a href="" class="home" title="Reload">The Shape of <em>Silence</em></a></h1>
-    <p class="lede">56 psychiatric interviews, 13,165 patient silences: hear them, see them, count them, compare them.</p>
+    <p class="lede" id="lede"></p>
   </div>
+  <div class="navrow">
   <nav>
     <button data-v="listen" class="on">1 · Listen</button>
     <button data-v="sky">2 · Constellation</button>
     <button data-v="count">3 · What do you count?</button>
     <button data-v="prof">4 · Profiles</button>
+    <button data-v="ctx">5 · Context</button>
   </nav>
+  <div class="fwrap">
+    <button id="fBtn" aria-expanded="false" title="Which silences are counted, in every view"><span class="fIc">⚲</span><span id="fSum">≥ 80 ms · all positions</span><span class="fCar">▾</span></button>
+    <div id="fPop" hidden>
+      <div class="fT">Silences counted in every view</div>
+      <div class="fRow"><label for="fMin">Minimum duration</label><input type="range" id="fMin" min="0" max="100" step="1" value="0"><output id="fMinV">80 ms</output></div>
+      <div class="fRow"><label for="fPos">Position</label><select id="fPos"><option value="-1">all positions</option><option value="0">within the patient’s turn</option><option value="1">turn-initial</option><option value="2">outside the patient’s turn</option></select></div>
+      <div class="fFoot"><span id="fCount"></span><button id="fReset" hidden>reset</button></div>
+    </div>
+  </div>
+  </div>
 </div></header>
 
 <main>
@@ -113,7 +157,13 @@ h1 a.home:hover{opacity:.85}
     <select id="ivSel" aria-label="Interview"></select>
     <button id="play">▶ Play</button>
     <div class="seg" id="speed"><button data-s="1" class="on">1×</button><button data-s="4">4×</button><button data-s="16">16×</button></div>
+    <span class="sndc" title="Which sounds to hear"><label class="chk"><input type="checkbox" id="sPsy" checked>psychiatrist</label><label class="chk"><input type="checkbox" id="sPat" checked>patient</label><label class="chk"><input type="checkbox" id="sFp" checked>filled pauses</label></span>
     <button class="howBtn" data-h="how" aria-expanded="false">ⓘ How to read this</button>
+    <div class="exp"><button class="expBtn" aria-expanded="false">⤓ Export</button><div class="expMenu" hidden>
+      <button data-x="listenPng">Figure (PNG)<small>timeline at the current position + whole-interview strip</small></button>
+      <button data-x="listenCsv">This interview (CSV)<small>all annotated intervals, with silence position and context</small></button>
+      <button data-x="silCsv">All silences (CSV)<small>every silence kept by the current filter</small></button>
+    </div></div>
   </div>
   <div class="how" id="how" hidden>
     <ul>
@@ -123,6 +173,8 @@ h1 a.home:hover{opacity:.85}
       <li><b>The vertical line is now.</b> The faded part on the right is coming up. Numbers above the patient lane give the duration of silences over 2 s; violet ticks are filled pauses (“euh”).</li>
       <li><b>The strip below</b> is the whole interview; the small frame shows where you are. Click anywhere on it to jump.</li>
       <li><b>The circle on the right</b> grows while a silence lasts, with a live counter, and changes colour at 200 ms and 2 s.</li>
+      <li><b>Drag the timeline</b> left or right with the mouse (or swipe sideways on a trackpad) to move through the interview.</li>
+      <li><b>Outlined, empty boxes</b> are silences left out by the filter at the top right (too short, or in another position). They are ignored everywhere else.</li>
     </ul>
   </div>
   <div class="stage">
@@ -137,17 +189,23 @@ h1 a.home:hover{opacity:.85}
     <span><i style="background:var(--s1)"></i>200 ms – 2 s</span>
     <span><i style="background:var(--s2)"></i>&gt; 2 s</span>
     <span><i style="background:var(--pr);width:4px"></i>filled pause</span>
+    <span><i style="border:1px dashed var(--faint)"></i>silence not counted by the current filter</span>
   </div>
   <div class="stats" id="lstats"></div>
-  <p class="note">At 1× the playback runs in real time. Sound is a sonification, not a recording: a low tone while the psychiatrist speaks, a higher one while the patient speaks, a soft tick for each filled pause, and nothing during a silence. No audio or transcript is used, only the timing of annotated intervals. Click the strip to move through the interview.</p>
+  <p class="note">At 1× the playback runs in real time. Sound is a sonification, not a recording: a low, reedy tone while the psychiatrist speaks, a higher, pure one while the patient speaks, a soft tick for each filled pause, and nothing during a silence. Each sound can be switched off above. No audio or transcript is used, only the timing of annotated intervals. Click the strip to move through the interview.</p>
 </section>
 
 <section id="sky" class="view">
   <div class="bar"><span>Sort by</span>
     <div class="seg" id="sort"><button data-k="n" class="on">number of silences</button><button data-k="med">median duration</button><button data-k="T">interview length</button></div>
     <button class="howBtn" data-h="howSky" aria-expanded="false">ⓘ How to read this</button>
+    <div class="exp"><button class="expBtn" aria-expanded="false">⤓ Export</button><div class="expMenu" hidden>
+      <button data-x="skySvg">Figure (SVG)<small>all clocks, vector, for print</small></button>
+      <button data-x="ivCsv">Per-interview summary (CSV)<small>counts, medians, duration classes, positions</small></button>
+      <button data-x="silCsv">All silences (CSV)<small>every silence kept by the current filter</small></button>
+    </div></div>
   </div>
-  <div class="how" id="howSky" hidden><p>Each interview is a clock: time runs clockwise from the top. Each spike is one patient silence, its length grows with duration (log scale). The inner rings show who is speaking: patient (blue) and psychiatrist (grey). Click a clock to listen to it.</p></div>
+  <div class="how" id="howSky" hidden><p>Each interview is a clock: time runs clockwise from the top. Each spike is one patient silence, its length grows with duration (log scale). The two inner rings show who is speaking: <b>patient</b> on the outer ring (blue) and <b>psychiatrist</b> on the inner ring (grey). Click a clock to listen to it.</p></div>
   <div id="skyGrid"></div>
 </section>
 
@@ -155,6 +213,11 @@ h1 a.home:hover{opacity:.85}
   <div class="bar">
     <div class="seg" id="mode"><button data-m="0" class="on">Count silences</button><button data-m="1">Count interviews</button></div>
     <button class="howBtn" data-h="howCount" aria-expanded="false">ⓘ How to read this</button>
+    <div class="exp"><button class="expBtn" aria-expanded="false">⤓ Export</button><div class="expMenu" hidden>
+      <button data-x="countPng">Figure (PNG)<small>the chart as shown</small></button>
+      <button data-x="ivCsv">Per-interview summary (CSV)<small>the 56 points of “Count interviews”</small></button>
+      <button data-x="sensCsv">Threshold sensitivity (CSV)<small>group medians and p-values for each minimum duration</small></button>
+    </div></div>
   </div>
   <div class="how" id="howCount" hidden>
     <ul>
@@ -163,6 +226,7 @@ h1 a.home:hover{opacity:.85}
       <li><b>Count interviews:</b> the dots of each interview merge into a single point, its median silence, so every interview counts once.</li>
       <li><b>Horizontal line:</b> the group median, computed on silences in the first view and on interview medians in the second.</li>
       <li>In the second view, hover a point to see the interview and click it to listen.</li>
+      <li><b>Threshold:</b> move the “Silences ≥” slider at the top right to change the minimum duration counted as a silence. Medians and tests update live; the small chart on the right shows how the per-interview test moves with that choice.</li>
     </ul>
   </div>
   <div class="countWrap">
@@ -177,11 +241,46 @@ h1 a.home:hover{opacity:.85}
     <span>compare with</span><select id="pB" aria-label="Second interview"></select>
     <span class="chips" id="pG"></span>
     <button class="howBtn" data-h="howProf" aria-expanded="false">ⓘ How to read this</button>
+    <div class="exp"><button class="expBtn" aria-expanded="false">⤓ Export</button><div class="expMenu" hidden>
+      <button data-x="profPng">Figure (PNG)<small>the chart as shown</small></button>
+      <button data-x="profCsv">Density curves (CSV)<small>every interview and group, on a common grid</small></button>
+      <button data-x="ivCsv">Per-interview summary (CSV)<small>counts, medians, duration classes, positions</small></button>
+    </div></div>
   </div>
   <div class="how" id="howProf" hidden><p>Each curve is the distribution of silence durations in one interview (kernel density on a log scale). Grey: every interview. Coloured: group profile, each interview weighted equally. These profiles describe interactions as annotated; they depend on the conversation, the psychiatrist and the annotator, and are not clinical markers of a person.</p></div>
   <div class="profWrap">
     <div class="panel" id="profBox"><canvas id="profCv"></canvas></div>
     <aside id="profTxt"></aside>
+  </div>
+</section>
+
+<section id="ctx" class="view">
+  <div class="bar">
+    <span>Interview</span><select id="cA" aria-label="Interview"></select>
+    <span>compare with</span><select id="cB" aria-label="Second interview"></select>
+    <span class="chips" id="cG"></span>
+    <button class="howBtn" data-h="howCtx" aria-expanded="false">ⓘ How to read this</button>
+    <div class="exp"><button class="expBtn" aria-expanded="false">⤓ Export</button><div class="expMenu" hidden>
+      <button data-x="ctxPng">Figure: by context (PNG)</button>
+      <button data-x="timePng">Figure: over the interview (PNG)</button>
+      <button data-x="ctxCsv">By context (CSV)<small>every interview and group: share, quartiles</small></button>
+      <button data-x="timeCsv">Over the interview (CSV)<small>every interview and group, by tenth of the interview</small></button>
+    </div></div>
+  </div>
+  <div class="how" id="howCtx" hidden>
+    <ul>
+      <li><b>By context:</b> each row is a kind of silence. The box spans the middle half of durations (25th–75th percentile), the line runs from the 10th to the 90th, and the tick is the median, on a log scale. On the right: median duration, and the share of the series’ silences that fall in this row.</li>
+      <li><b>Position in the patient’s turn</b> comes from the annotation. Silences <b>within the turn</b>, between two stretches of the patient’s own speech, are the closest analogue in this data to thought blocking (<i>barrage</i>); use the filter at the top right to keep only them in every view.</li>
+      <li><b>Filled pause</b> (“euh”) next to the silence comes from the annotation. <b>Psychiatrist speech within 1 s</b> is derived from the timings: psychiatrist speech ending at most 1 s before the silence, or starting at most 1 s after it and before the patient resumes.</li>
+      <li><b>Over the interview:</b> each interview is cut into ten equal parts of its own length. Silence rate is per minute of patient speech in that part. Grey lines are single interviews.</li>
+      <li><b>Groups</b> count each interview once, as in “Count interviews”: every interview has the same weight in a group’s box, share and line, however many silences it has. A box drawn faintly rests on fewer than 5 silences.</li>
+    </ul>
+  </div>
+  <div class="ctxWrap">
+    <div class="panel" id="ctxBox"><div class="ctxHead"><div><h2>By context</h2><p class="sub">Duration of silences by position in the turn, filled pauses and the psychiatrist’s speech nearby.</p></div></div><canvas id="ctxCv"></canvas></div>
+    <div class="panel" id="timeBox"><div class="ctxHead"><div><h2>Over the interview</h2><p class="sub">From the first to the last tenth of each interview.</p></div>
+      <div class="seg" id="tMet"><button data-m="0" class="on">silences / min of patient speech</button><button data-m="1">median duration</button><button data-m="2">share &gt; 2 s</button></div></div>
+      <canvas id="timeCv"></canvas></div>
   </div>
 </section>
 </main>
@@ -190,7 +289,7 @@ h1 a.home:hover{opacity:.85}
   <span>Developed by Motasem Alrahabi (ObTIC, Sorbonne Université), with AI-assisted components.</span>
   <button id="aboutBtn" aria-expanded="false">About ▴</button>
 </div>
-<div id="about" hidden><b style="color:var(--ink)">About.</b> Companion to “Computational Approaches to Silence: Modelling Temporal and Interactional Patterns in Psychiatric Interviews” (Alrahabi, Lawand, Jouvenel, Ortega, Desclés, Lemey, submitted to DH 2027). Silent pauses ≥ 80 ms within the patient’s turn; response latencies excluded. Groups: AR = at risk of psychosis, NAR = help-seeking, not at risk, FEP = first-episode psychosis. Thresholds 200 ms and 2 s follow Lawand et al. (2026).</div>
+<div id="about" hidden><b style="color:var(--ink)">About.</b> Companion to “Computational Approaches to Silence: Modelling Temporal and Interactional Patterns in Psychiatric Interviews” (Alrahabi, Lawand, Jouvenel, Ortega, Desclés, Lemey, submitted to DH 2027). Silent pauses ≥ 80 ms within the patient’s turn; response latencies excluded. Groups: AR = at risk of psychosis, NAR = help-seeking, not at risk, FEP = first-episode psychosis. Thresholds 200 ms and 2 s follow Lawand et al. (2026). The filter at the top right changes which silences are counted in every view; tests are recomputed in the page (Kruskal–Wallis with tie correction). Exports carry the current filter in their file name.</div>
 </footer>
 
 <div id="tip"></div>
@@ -198,24 +297,91 @@ h1 a.home:hover{opacity:.85}
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-const ORDER=["AR","NAR","FEP"];
+const KNOWN=["AR","NAR","FEP"];
+const ORDER=[...KNOWN.filter(g=>DATA.some(d=>d.g==g)),...[...new Set(DATA.map(d=>d.g))].filter(g=>!KNOWN.includes(g)).sort()];
 const THEMES={
- dark:{gc:{AR:"#3d8bef",NAR:"#f07a45",FEP:"#25c28a"},cc:["#3a5f94","#4c9bff","#eaf3ff"],psy:"#5d6170",pat:"#22324f",pr:"#a08fff",bg:"#0a0d14",ink:"#e8ebf1",mute:"#8b93a5",grid:"#1a2131",ref:"#2c3a55",tick:"#5a6275",ring:"#1d2433",patArc:"#3f5f99",psyOrb:"#7d8192",idle:"#2a3042",orbTxt:"#bcd7ff",orbTxtLong:"#ffffff",label:"#dfe6f3",med:"#ffffff",veil0:"rgba(17,22,34,.25)",veil1:"rgba(17,22,34,.8)",pa:.42},
- light:{gc:{AR:"#2a78d6",NAR:"#eb6834",FEP:"#1baf7a"},cc:["#86b6ef","#2a78d6","#0d366b"],psy:"#b5b4ae",pat:"#e6eef8",pr:"#6250d6",bg:"#ffffff",ink:"#0b0b0b",mute:"#6b6a66",grid:"#efeeea",ref:"#cfcec8",tick:"#8a8984",ring:"#e4e3df",patArc:"#a9c6ee",psyOrb:"#9a9993",idle:"#e4e3df",orbTxt:"#2a78d6",orbTxtLong:"#0d366b",label:"#0b0b0b",med:"#0b0b0b",veil0:"rgba(255,255,255,.3)",veil1:"rgba(255,255,255,.85)",pa:.38}};
+ dark:{gc:{AR:"#3d8bef",NAR:"#f07a45",FEP:"#25c28a"},cc:["#3a5f94","#4c9bff","#eaf3ff"],psy:"#5d6170",pat:"#22324f",pr:"#a08fff",bg:"#0a0d14",ink:"#e8ebf1",mute:"#8b93a5",grid:"#1a2131",ref:"#2c3a55",tick:"#5a6275",ring:"#1d2433",patArc:"#3f5f99",patRing:"#4f86d9",psyRing:"#a3a8b6",psyOrb:"#7d8192",idle:"#2a3042",orbTxt:"#bcd7ff",orbTxtLong:"#ffffff",label:"#dfe6f3",med:"#ffffff",veil0:"rgba(17,22,34,.25)",veil1:"rgba(17,22,34,.8)",pa:.42},
+ light:{gc:{AR:"#2a78d6",NAR:"#eb6834",FEP:"#1baf7a"},cc:["#86b6ef","#2a78d6","#0d366b"],psy:"#b5b4ae",pat:"#e6eef8",pr:"#6250d6",bg:"#ffffff",ink:"#0b0b0b",mute:"#6b6a66",grid:"#efeeea",ref:"#cfcec8",tick:"#8a8984",ring:"#e4e3df",patArc:"#a9c6ee",patRing:"#5b97e3",psyRing:"#8a8984",psyOrb:"#9a9993",idle:"#e4e3df",orbTxt:"#2a78d6",orbTxtLong:"#0d366b",label:"#0b0b0b",med:"#0b0b0b",veil0:"rgba(255,255,255,.3)",veil1:"rgba(255,255,255,.85)",pa:.38}};
+/* groups beyond the three of APAISE+ (other corpora) get extra colours */
+const XTRA={dark:["#d4a72c","#c768d8","#e25563","#5cc6d0"],light:["#a67c00","#9b3fb0","#c8364a","#1f8f9a"]};
+ORDER.filter(g=>!KNOWN.includes(g)).forEach((g,i)=>{THEMES.dark.gc[g]=XTRA.dark[i%4];THEMES.light.gc[g]=XTRA.light[i%4]});
 let TH=THEMES.dark,GC=TH.gc;
-const GN={AR:"At risk (AR)",NAR:"Not at risk (NAR)",FEP:"First episode (FEP)"};
+const GN=new Proxy({AR:"At risk (AR)",NAR:"Not at risk (NAR)",FEP:"First episode (FEP)"},{get:(o,k)=>k in o?o[k]:k});
 let CC=TH.cc, PSY=TH.psy, PAT=TH.pat, PR=TH.pr;
 const CL=d=>d<0.2?0:d<2?1:2;
 const POS=["within turn","turn-initial","outside patient turn"];
 const ADJ=["","filled pause before","filled pause after","between filled pauses"];
 const median=a=>{a=a.slice().sort((x,y)=>x-y);const n=a.length;return !n?NaN:n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
 const fmtT=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+String(s).padStart(2,"0")};
-const fmtS=d=>d<10?d.toFixed(1)+" s":Math.round(d)+" s";
-function hi(c,w,h){const r=window.devicePixelRatio||1;c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.width=w+"px";c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);return x}
+const fmtS=d=>!isFinite(d)?"–":d<10?d.toFixed(1)+" s":Math.round(d)+" s";
+let RS=null; // render scale override, used for high-resolution exports
+function hi(c,w,h){const r=RS||window.devicePixelRatio||1;c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.width=w+"px";c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);return x}
 function lb(a,t){let lo=0,h=a.length;while(lo<h){const m=(lo+h)>>1;if(a[m][0]<=t)lo=m+1;else h=m}return lo-1}
 function inside(a,t){const i=lb(a,t);return i>=0&&t<a[i][0]+a[i][1]?i:-1}
 const byId={};
-DATA.forEach(d=>{byId[d.id]=d;d.med=median(d.S.map(s=>s[1]));d.max=Math.max(0,...d.S.map(s=>s[1]))});
+const NB=10; // tenths of an interview, for the time course
+DATA.forEach(d=>{byId[d.id]=d;
+  /* s[4]: psychiatrist speech within 1 s: 0 neither, 1 ends just before, 2 starts just after, 3 both (derived from timings) */
+  const De=d.D.map(x=>x[0]+x[1]).sort((a,b)=>a-b),DeA=De.map(v=>[v]),Ds=d.D.map(x=>x[0]);
+  d.S.forEach(s=>{const s0=s[0],e=s0+s[1];
+    const i=lb(DeA,s0+.05),before=i>=0&&s0-De[i]<=1;
+    let j=Ds.findIndex(v=>v>=s0-.05),k=d.P.findIndex(p=>p[0]>=e-.3);
+    const nd=j<0?1e9:Ds[j]-e,np=k<0?1e9:d.P[k][0]-e,after=nd<np&&nd<=1;
+    s[4]=(before?1:0)+(after?2:0)});
+  /* patient speech seconds in each tenth */
+  d.patBin=new Array(NB).fill(0);const w=d.T/NB;
+  d.P.forEach(([a,l])=>{let b=a,e=a+l;while(b<e){const bi=Math.min(NB-1,Math.floor(b/w)),be=Math.min(e,(bi+1)*w);d.patBin[bi]+=Math.max(0,be-b);if(be<=b)break;b=be}})});
+const NALL=DATA.reduce((a,d)=>a+d.S.length,0);
+
+/* ---------- filter shared by every view ---------- */
+const FMIN0=.08,FMAX=3;
+let FMIN=FMIN0,FPOS=-1,NTOT=NALL;
+const keep=s=>s[1]>=FMIN-1e-9&&(FPOS<0||s[2]==FPOS);
+const isDefault=()=>FMIN<=FMIN0+1e-9&&FPOS<0;
+const sliderToS=v=>{const x=FMIN0*Math.pow(FMAX/FMIN0,v/100);return x<1?Math.round(x*100)/100:Math.round(x*10)/10};
+const fmtMs=v=>v<1?Math.round(v*1000)+" ms":v.toFixed(1)+" s";
+const POSL=["within the patient’s turn","turn-initial","outside the patient’s turn"];
+const filterLabel=()=>"silences ≥ "+fmtMs(FMIN)+", "+(FPOS<0?"all positions":POSL[FPOS]);
+const filterTag=()=>"min"+Math.round(FMIN*1000)+"ms"+(FPOS<0?"":"_"+["within","initial","outside"][FPOS]);
+let GMED={},GK={};
+function applyFilter(){
+  NTOT=0;
+  DATA.forEach(d=>{d.Sf=d.S.filter(keep);NTOT+=d.Sf.length;const v=d.Sf.map(s=>s[1]);d.med=median(v);d.max=v.length?Math.max(...v):0;
+    d.kde=kde(v);const n=v.length||1;d.cls=[0,1,2].map(c=>v.filter(x=>CL(x)==c).length/n*100)});
+  ORDER.forEach(g=>{const ds=DATA.filter(d=>d.g==g&&d.Sf.length>1);GK[g]=GX.map((_,i)=>ds.length?ds.reduce((a,d)=>a+d.kde[i],0)/ds.length:0);
+    GMED[g]=[groupMed(g,0),groupMed(g,1)]});
+  $("#lede").textContent=DATA.length+" psychiatric interviews, "+NALL.toLocaleString("en")+" patient silences: hear them, see them, count them, compare them.";
+  $("#fMinV").textContent=fmtMs(FMIN);$("#fReset").hidden=isDefault();
+  $("#fSum").textContent="≥ "+fmtMs(FMIN)+" · "+(FPOS<0?"all positions":["within turn","turn-initial","outside turn"][FPOS]);
+  $("#fCount").innerHTML="<b style='color:var(--ink)'>"+NTOT.toLocaleString("en")+"</b> of "+NALL.toLocaleString("en")+" silences counted";
+  $("#fBtn").classList.toggle("on",!isDefault());$("#fBtn").title=NTOT.toLocaleString("en")+" of "+NALL.toLocaleString("en")+" silences counted, in every view";
+  relabel()}
+let fPending=false;
+function refilter(){if(fPending)return;fPending=true;requestAnimationFrame(()=>{fPending=false;applyFilter();
+  rings=[];lastSil=-1;drawMini();renderListen();skyBuilt=false;
+  if(view=="sky")buildSky();if(view=="count")initSwarm();if(view=="prof")drawProf();if(view=="ctx")drawCtx()})}
+$("#fMin").addEventListener("input",e=>{FMIN=sliderToS(+e.target.value);refilter()});
+$("#fPos").onchange=e=>{FPOS=+e.target.value;refilter()};
+$("#fBtn").onclick=e=>{e.stopPropagation();const p=$("#fPop");p.hidden=!p.hidden;$("#fBtn").setAttribute("aria-expanded",!p.hidden)};
+document.addEventListener("click",e=>{if(!e.target.closest(".fwrap")){$("#fPop").hidden=true;$("#fBtn").setAttribute("aria-expanded",false)}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){$("#fPop").hidden=true;$("#fBtn").setAttribute("aria-expanded",false)}});
+$("#fReset").onclick=()=>{FMIN=FMIN0;FPOS=-1;$("#fMin").value=0;$("#fPos").value="-1";refilter()};
+
+/* ---------- statistics: Kruskal–Wallis with tie correction, chi-square tail on a log scale ---------- */
+function lnG(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=z,t=z+5.5;t-=(z+.5)*Math.log(t);let s=1.000000000190015;for(const q of c)s+=q/++y;return -t+Math.log(2.5066282746310005*s/z)}
+function logQ(a,x){if(x<=0)return 0;const g=lnG(a);
+  if(x<a+1){let ap=a,s=1/a,d=s;for(let n=0;n<1000;n++){ap++;d*=x/ap;s+=d;if(Math.abs(d)<Math.abs(s)*1e-15)break}return Math.log(Math.max(1e-300,1-s*Math.exp(-x+a*Math.log(x)-g)))}
+  const F=1e-300;let b=x+1-a,c=1/F,d=1/b,h=d;for(let i=1;i<1000;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<F)d=F;c=b+an/c;if(Math.abs(c)<F)c=F;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break}
+  return -x+a*Math.log(x)-g+Math.log(h)}
+function kw(groups){groups=groups.filter(a=>a.length);const all=[];groups.forEach((a,gi)=>a.forEach(v=>all.push([v,gi])));const N=all.length;if(groups.length<2||N<3)return null;
+  all.sort((p,q)=>p[0]-q[0]);const R=new Array(groups.length).fill(0);let T=0;
+  for(let i=0;i<N;){let j=i;while(j+1<N&&all[j+1][0]===all[i][0])j++;const r=(i+j)/2+1,t=j-i+1;T+=t*t*t-t;for(let k=i;k<=j;k++)R[all[k][1]]+=r;i=j+1}
+  let H=0;groups.forEach((a,gi)=>H+=R[gi]*R[gi]/a.length);H=12/(N*(N+1))*H-3*(N+1);const cf=1-T/(N*N*N-N);if(cf>0)H/=cf;
+  const df=groups.length-1;return {H,df,N,lp:logQ(df/2,H/2)}}
+const SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻"};
+function fmtP(r){if(!r)return "not computable";const p=Math.exp(r.lp);if(p>=.001)return "p = "+(p<.01?p.toFixed(3):p.toFixed(2));
+  const l=r.lp/Math.LN10,e=Math.floor(l),m=Math.pow(10,l-e);return "p ≈ "+m.toFixed(1)+" × 10"+String(e).split("").map(c=>SUP[c]).join("")}
+const pNum=r=>r?Math.exp(r.lp):NaN;
 const tip=$("#tip");
 function showTip(e,html){tip.innerHTML=html;tip.style.display="block";tip.style.left=Math.min(innerWidth-250,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px"}
 function hideTip(){tip.style.display="none"}
@@ -229,13 +395,14 @@ function show(v){view=v;$$("nav button").forEach(b=>b.classList.toggle("on",b.da
   if(v=="sky"&&!skyBuilt)buildSky();
   if(v=="count")initSwarm();
   if(v=="prof")drawProf();
+  if(v=="ctx")drawCtx();
   if(v=="listen")sizeListen();}
 
 /* ---------- 1. LISTEN ---------- */
 let cur=byId.AR_017||DATA[0], t=0, playing=false, speed=1, lastTs=0, rings=[], lastSil=-1;
 const sel=$("#ivSel");
 ORDER.forEach(g=>{const og=document.createElement("optgroup");og.label=GN[g];
-  DATA.filter(d=>d.g==g).forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.id+" · "+d.S.length+" silences · "+fmtT(d.T);og.appendChild(o)});sel.appendChild(og)});
+  DATA.filter(d=>d.g==g).forEach(d=>{const o=document.createElement("option");o.value=d.id;o.dataset.k="listen";og.appendChild(o)});sel.appendChild(og)});
 sel.value=cur.id;
 sel.onchange=()=>load(byId[sel.value],0);
 function load(d,t0){cur=d;sel.value=d.id;t=t0;rings=[];lastSil=-1;if(typeof pA!=="undefined"&&pA.value!=d.id){pA.value=d.id;syncG()}drawMini();renderListen()}
@@ -244,24 +411,29 @@ $("#play").onclick=()=>playing?pause():play();
 document.addEventListener("keydown",e=>{if(view=="listen"&&e.code=="Space"&&e.target.tagName!="SELECT"){e.preventDefault();playing?pause():play()}});
 
 let ctxA=null, gPat, gPsy, master;
+/* The psychiatrist's tone used to be a 147 Hz sine, below what laptop and phone speakers reproduce.
+   It is now a 196 Hz triangle wave (odd harmonics at 588, 980 Hz… stay audible on small speakers),
+   softened by a low-pass filter; the patient's tone is a pure sine an octave above, at 392 Hz. */
 function audio(){if(ctxA)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctxA=new AC();
   master=ctxA.createGain();master.gain.value=.5;master.connect(ctxA.destination);
-  const mk=(f,type)=>{const o=ctxA.createOscillator(),g=ctxA.createGain();o.type=type;o.frequency.value=f;g.gain.value=0;o.connect(g);g.connect(master);o.start();return g};
-  gPsy=mk(146.8,"sine");gPat=mk(220,"sine");}
+  const mk=(f,type,lp)=>{const o=ctxA.createOscillator(),g=ctxA.createGain();o.type=type;o.frequency.value=f;g.gain.value=0;
+    if(lp){const fl=ctxA.createBiquadFilter();fl.type="lowpass";fl.frequency.value=lp;o.connect(fl);fl.connect(g)}else o.connect(g);g.connect(master);o.start();return g};
+  gPsy=mk(196,"triangle",1400);gPat=mk(392,"sine");}
+const sOn=id=>$(id).checked;
 let lastTick=0;
-function tick(){if(!ctxA||!true)return;const n=ctxA.currentTime;if(n-lastTick<.05)return;lastTick=n;
+function tick(){if(!ctxA||!sOn("#sFp"))return;const n=ctxA.currentTime;if(n-lastTick<.05)return;lastTick=n;
   const o=ctxA.createOscillator(),g=ctxA.createGain();o.type="triangle";o.frequency.value=660;
   g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.12,n+.005);g.gain.exponentialRampToValueAtTime(.0001,n+.09);
   o.connect(g);g.connect(master);o.start(n);o.stop(n+.1)}
 function play(){audio();if(ctxA&&ctxA.state=="suspended")ctxA.resume();if(t>=cur.T-.5)t=0;playing=true;$("#play").textContent="❚❚ Pause";lastTs=performance.now();requestAnimationFrame(loop)}
 function pause(){playing=false;$("#play").textContent="▶ Play";if(ctxA){const n=ctxA.currentTime;gPat.gain.setTargetAtTime(0,n,.03);gPsy.gain.setTargetAtTime(0,n,.03)}}
-function loop(ts){if(!playing)return;const dt=Math.min(.1,(ts-lastTs)/1000);lastTs=ts;const t0=t;t+=dt*speed;
+function loop(ts){if(!playing)return;const dt=Math.min(.1,(ts-lastTs)/1000);lastTs=ts;const t0=t;if(!scDrag)t+=dt*speed;
   if(t>=cur.T){t=cur.T;pause()}
   // filled pause ticks crossed
   const i0=lb(cur.F,t0),i1=lb(cur.F,t);if(i1>i0)tick();
-  if(ctxA){const n=ctxA.currentTime,on=true;
-    gPat.gain.setTargetAtTime(on&&inside(cur.P,t)>=0?.09:0,n,.025);
-    gPsy.gain.setTargetAtTime(on&&inside(cur.D,t)>=0?.08:0,n,.025)}
+  if(ctxA){const n=ctxA.currentTime;
+    gPat.gain.setTargetAtTime(sOn("#sPat")&&inside(cur.P,t)>=0?.08:0,n,.025);
+    gPsy.gain.setTargetAtTime(sOn("#sPsy")&&inside(cur.D,t)>=0?.16:0,n,.025)}
   renderListen();if(playing)requestAnimationFrame(loop)}
 
 let SW=800,SH=250;const LL=104;
@@ -281,6 +453,7 @@ function drawScore(){const x=sx,W=SW,H=SH,win=30*Math.sqrt(speed),L=LL,R=W-16,pw
   x.save();x.beginPath();x.rect(L,0,pw,H);x.clip();
   lane(cur.D,yD,hD,PSY);lane(cur.P,yP,hP,PAT);
   for(let i=Math.max(0,lb(cur.S,t0));i<cur.S.length&&cur.S[i][0]<t1;i++){const s=cur.S[i];if(s[0]+s[1]<t0)continue;const a0=X(s[0]),a1=X(s[0]+s[1]);
+    if(!keep(s)){x.fillStyle=TH.bg;x.fillRect(a0,yP,Math.max(1.2,a1-a0),hP);x.strokeStyle=TH.tick;x.setLineDash([3,3]);x.lineWidth=1;x.strokeRect(a0+.5,yP+.5,Math.max(1,a1-a0-1),hP-1);x.setLineDash([]);continue}
     x.fillStyle=CC[CL(s[1])];x.fillRect(a0,yP,Math.max(1.2,a1-a0),hP);
     if(s[1]>=2){x.fillStyle=TH.label;x.font="12px system-ui,sans-serif";x.fillText(fmtS(s[1]),(a0+a1)/2,yP-10)}}
   x.fillStyle=PR;for(let i=Math.max(0,lb(cur.F,t0));i<cur.F.length&&cur.F[i][0]<t1;i++){const s=cur.F[i];x.fillRect(X(s[0]),yF,Math.max(2,X(s[0]+s[1])-X(s[0])),9)}
@@ -291,13 +464,13 @@ function drawScore(){const x=sx,W=SW,H=SH,win=30*Math.sqrt(speed),L=LL,R=W-16,pw
   x.font="12px system-ui,sans-serif";x.fillText("now · "+fmtT(t),ph_,6+2);
   x.fillStyle=TH.mute;x.textAlign="right";x.fillText("coming up →",R-4,22)}
 function drawOrb(){const x=ox,W=220,H=180,cx=W/2,cy=H/2;x.clearRect(0,0,W,H);
-  const si=inside(cur.S,t),pi=inside(cur.P,t),di=inside(cur.D,t);
-  if(lastSil>=0&&si!=lastSil){const s=cur.S[lastSil];rings.push({r:orbR(s[1]),a:.9,c:CC[CL(s[1])]})}
+  const si=inside(cur.Sf,t),pi=inside(cur.P,t),di=inside(cur.D,t);
+  if(lastSil>=0&&si!=lastSil&&cur.Sf[lastSil]){const s=cur.Sf[lastSil];rings.push({r:orbR(s[1]),a:.9,c:CC[CL(s[1])]})}
   lastSil=si;
   rings=rings.filter(r=>(r.a-=.008*Math.max(1,speed/2))>0);
   rings.forEach(r=>{x.strokeStyle=r.c;x.globalAlpha=r.a*.5;x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,r.r,0,7);x.stroke()});x.globalAlpha=1;
   const txt=$("#orbTxt"),sub=$("#orbSub");
-  if(si>=0){const s=cur.S[si],e=t-s[0],r=orbR(e),c=CC[CL(e)];
+  if(si>=0){const s=cur.Sf[si],e=t-s[0],r=orbR(e),c=CC[CL(e)];
     const g=x.createRadialGradient(cx,cy,r*.2,cx,cy,r*1.6);g.addColorStop(0,c);g.addColorStop(.55,c+"55");g.addColorStop(1,c+"00");
     x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.6,0,7);x.fill();
     x.fillStyle=c;x.globalAlpha=.9;x.beginPath();x.arc(cx,cy,r*.62,0,7);x.fill();x.globalAlpha=1;
@@ -307,14 +480,14 @@ function drawOrb(){const x=ox,W=220,H=180,cx=W/2,cy=H/2;x.clearRect(0,0,W,H);
     const r=10+(who?3*Math.sin(p*7):0);x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
     txt.textContent="";sub.textContent=who||"·"}}
 function orbR(e){return 10+64*Math.min(1,Math.sqrt(e/9))}
-function drawStats(){const past=cur.S.filter(s=>s[0]<t),tot=past.reduce((a,s)=>a+Math.min(s[1],t-s[0]),0),lg=past.reduce((a,s)=>Math.max(a,s[1]),0);
-  $("#lstats").innerHTML=[[cur.id+'<span style="color:'+GC[cur.g]+'"> ●</span>',cur.g+" · "+fmtT(cur.T)],[past.length+" / "+cur.S.length,"silences so far"],[tot.toFixed(0)+" s","silent time so far"],[lg?fmtS(lg):"–","longest so far"],[fmtS(cur.med),"median, whole interview"]]
+function drawStats(){const past=cur.Sf.filter(s=>s[0]<t),tot=past.reduce((a,s)=>a+Math.min(s[1],t-s[0]),0),lg=past.reduce((a,s)=>Math.max(a,s[1]),0);
+  $("#lstats").innerHTML=[[cur.id+'<span style="color:'+GC[cur.g]+'"> ●</span>',cur.g+" · "+fmtT(cur.T)],[past.length+" / "+cur.Sf.length,"silences so far"+(isDefault()?"":" (filtered)")],[tot.toFixed(0)+" s","silent time so far"],[lg?fmtS(lg):"–","longest so far"],[fmtS(cur.med),"median, whole interview"]]
    .map(([b,s])=>'<div class="stat"><b>'+b+'</b><span>'+s+'</span></div>').join("")}
 let miniImg=null;
 function drawMini(){if(!mx)return;const W=$("#miniBox").clientWidth,H=54,L=LL,R=W-16,X=v=>L+v/cur.T*(R-L);mx.clearRect(0,0,W,H);
   mx.fillStyle=TH.mute;mx.font="12px system-ui,sans-serif";mx.textAlign="right";mx.textBaseline="middle";mx.fillText("Whole",L-10,18);mx.fillText("interview",L-10,32);
   mx.fillStyle=TH.grid;mx.fillRect(L,25,R-L,1);
-  cur.S.forEach(s=>{const c=CL(s[1]),h=[6,14,26][c];mx.fillStyle=CC[c];mx.fillRect(X(s[0]),25-h/2,Math.max(1,X(s[0]+s[1])-X(s[0])),h)});
+  cur.Sf.forEach(s=>{const c=CL(s[1]),h=[6,14,26][c];mx.fillStyle=CC[c];mx.fillRect(X(s[0]),25-h/2,Math.max(1,X(s[0]+s[1])-X(s[0])),h)});
   mx.textAlign="center";mx.fillStyle=TH.tick;for(let m=0;m*60<=cur.T-120;m+=10)mx.fillText(m+" min",X(m*60),48);
   miniImg=mx.getImageData(0,0,mini.width,mini.height)}
 function drawMiniHead(){if(!miniImg)return;mx.save();mx.setTransform(1,0,0,1,0,0);mx.putImageData(miniImg,0,0);mx.restore();
@@ -330,9 +503,11 @@ mini.addEventListener("pointerup",miniEnd);mini.addEventListener("pointercancel"
 /* hover tooltips in Listen */
 const CLN=["class: < 200 ms","class: 200 ms – 2 s","class: > 2 s"];
 function hitIn(a,tt,tol){const i=lb(a,tt+tol);for(let k=i;k>=0&&k>i-4;k--){const s=a[k];if(tt>=s[0]-tol&&tt<=s[0]+s[1]+tol)return s}return null}
-function silTip(s){return '<b>Patient silence · '+s[1].toFixed(2)+' s</b><br>'+CLN[CL(s[1])]+'<br>'+POS[s[2]]+(s[3]?' · '+ADJ[s[3]]:'')+'<br><span style="color:var(--mute)">at '+fmtT(s[0])+'</span>'}
+const SPK=["","psychiatrist speech ends just before","psychiatrist speech starts just after","psychiatrist speech just before and after"];
+function silTip(s){return '<b>Patient silence · '+s[1].toFixed(2)+' s</b><br>'+CLN[CL(s[1])]+'<br>'+POS[s[2]]+(s[3]?' · '+ADJ[s[3]]:'')+(s[4]?'<br>'+SPK[s[4]]:'')+
+  (keep(s)?'':'<br><span style="color:var(--nar)">not counted: '+(s[1]<FMIN-1e-9?'shorter than '+fmtMs(FMIN):'position filtered out')+'</span>')+'<br><span style="color:var(--mute)">at '+fmtT(s[0])+'</span>'}
 function spanTip(name,s){return '<b>'+name+' · '+s[1].toFixed(1)+' s</b><br><span style="color:var(--mute)">'+fmtT(s[0])+' – '+fmtT(s[0]+s[1])+'</span>'}
-sc.onmousemove=e=>{const r=sc.getBoundingClientRect(),mx_=e.clientX-r.left,my=e.clientY-r.top,W=SW,win=30*Math.sqrt(speed),L=LL,R=W-16,t0=t-win*.62;
+sc.onmousemove=e=>{if(scDrag&&scDrag.moved)return;const r=sc.getBoundingClientRect(),mx_=e.clientX-r.left,my=e.clientY-r.top,W=SW,win=30*Math.sqrt(speed),L=LL,R=W-16,t0=t-win*.62;
   if(mx_<L||mx_>R){hideTip();return}
   const tt=t0+(mx_-L)/(R-L)*win,tol=2/(R-L)*win;let h=null;
   const yD=34,hD=46,yP=118,hP=56,yF=yP+hP+6;
@@ -342,9 +517,20 @@ sc.onmousemove=e=>{const r=sc.getBoundingClientRect(),mx_=e.clientX-r.left,my=e.
   else if(my<yD&&Math.abs(mx_-(L+(t-t0)/win*(R-L)))<8)h='<b>Now</b> · '+fmtT(t);
   h?showTip(e,h):hideTip()};
 sc.onmouseleave=hideTip;
+/* drag the timeline left/right (mouse, touch or pen), or swipe sideways on a trackpad, to move through the interview */
+let scDrag=null;
+const scWinPx=()=>{const win=30*Math.sqrt(speed),pw=SW-16-LL;return win/pw};
+sc.style.cursor="grab";sc.style.touchAction="pan-y";
+sc.addEventListener("pointerdown",e=>{if(e.button)return;scDrag={x:e.clientX,t:t,moved:false};sc.setPointerCapture(e.pointerId);sc.style.cursor="grabbing";hideTip()});
+sc.addEventListener("pointermove",e=>{if(!scDrag)return;const dx=e.clientX-scDrag.x;if(Math.abs(dx)>2)scDrag.moved=true;if(!scDrag.moved)return;e.stopImmediatePropagation();hideTip();
+  t=Math.max(0,Math.min(cur.T,scDrag.t-dx*scWinPx()));rings=[];lastSil=-1;renderListen()});
+const scEnd=e=>{if(!scDrag)return;scDrag=null;sc.style.cursor="grab";try{sc.releasePointerCapture(e.pointerId)}catch(_){}};
+sc.addEventListener("pointerup",scEnd);sc.addEventListener("pointercancel",scEnd);
+sc.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();hideTip();
+  t=Math.max(0,Math.min(cur.T,t+e.deltaX*scWinPx()));rings=[];lastSil=-1;renderListen()},{passive:false});
 mini.onmousemove=e=>{if(miniDrag)return;const r=mini.getBoundingClientRect(),mx_=e.clientX-r.left,L=LL,R=r.width-16;if(mx_<L||mx_>R){hideTip();return}
   const tt=(mx_-L)/(R-L)*cur.T,tol=3/(R-L)*cur.T;let best=null;
-  for(let k=Math.max(0,lb(cur.S,tt-tol)-1);k<cur.S.length&&cur.S[k][0]<=tt+tol;k++){const s=cur.S[k];if(!best||s[1]>best[1])best=s}
+  for(let k=Math.max(0,lb(cur.Sf,tt-tol)-1);k<cur.Sf.length&&cur.Sf[k][0]<=tt+tol;k++){const s=cur.Sf[k];if(!best||s[1]>best[1])best=s}
   showTip(e,best?silTip(best)+'<br><span style="color:var(--mute)">click or drag to move</span>':'<span style="color:var(--mute)">'+fmtT(tt)+' · click or drag to move</span>')};
 mini.onmouseleave=hideTip;
 setInterval(()=>{if(!playing&&view=="listen")drawOrb()},60);
@@ -352,50 +538,64 @@ setInterval(()=>{if(!playing&&view=="listen")drawOrb()},60);
 /* ---------- 2. CONSTELLATION ---------- */
 let skyBuilt=false,sortK="n";
 $$("#sort button").forEach(b=>b.onclick=()=>{sortK=b.dataset.k;$$("#sort button").forEach(x=>x.classList.toggle("on",x==b));buildSky()});
-function clockSVG(d){const S=136,c=S/2,r0=27,k=15,lmin=Math.log10(.08),A=v=>v/d.T*2*Math.PI-Math.PI/2;
-  const P=[[],[],[]];d.S.forEach(s=>{const a=A(s[0]),r1=r0+k*(Math.log10(Math.max(.08,s[1]))-lmin)+2,ca=Math.cos(a),sa=Math.sin(a);
+/* Speech rings: wider (5 px instead of 3), further apart, and the psychiatrist's ring in a lighter grey,
+   so that who speaks when can be read at a glance. */
+function clockSVG(d){const S=152,c=S/2,r0=33,k=16.5,lmin=Math.log10(.08),A=v=>v/d.T*2*Math.PI-Math.PI/2;
+  const P=[[],[],[]];d.Sf.forEach(s=>{const a=A(s[0]),r1=r0+k*(Math.log10(Math.max(.08,s[1]))-lmin)+2,ca=Math.cos(a),sa=Math.sin(a);
     P[CL(s[1])].push("M"+(c+r0*ca).toFixed(1)+" "+(c+r0*sa).toFixed(1)+"L"+(c+r1*ca).toFixed(1)+" "+(c+r1*sa).toFixed(1))});
-  const arcs=(arr,r)=>arr.filter(s=>s[1]>.3).map(s=>{const a0=A(s[0]),a1=A(s[0]+s[1]),lg=(a1-a0)>Math.PI?1:0;
+  const arcs=(arr,r)=>arr.filter(s=>s[1]>.15).map(s=>{const a0=A(s[0]),a1=A(s[0]+s[1]),lg=(a1-a0)>Math.PI?1:0;
     return "M"+(c+r*Math.cos(a0)).toFixed(1)+" "+(c+r*Math.sin(a0)).toFixed(1)+"A"+r+" "+r+" 0 "+lg+" 1 "+(c+r*Math.cos(a1)).toFixed(1)+" "+(c+r*Math.sin(a1)).toFixed(1)}).join("");
   return '<svg width="'+S+'" height="'+S+'" viewBox="0 0 '+S+' '+S+'">'+
    '<circle cx="'+c+'" cy="'+c+'" r="'+r0+'" fill="none" stroke="'+TH.ring+'"/>'+
-   '<path d="'+arcs(d.P,r0-5)+'" stroke="'+TH.patArc+'" stroke-width="3" fill="none"/>'+
-   '<path d="'+arcs(d.D,r0-10)+'" stroke="'+TH.psy+'" stroke-width="3" fill="none"/>'+
+   '<circle cx="'+c+'" cy="'+c+'" r="'+(r0-6)+'" fill="none" stroke="'+TH.ring+'" stroke-width="5"/>'+
+   '<circle cx="'+c+'" cy="'+c+'" r="'+(r0-14)+'" fill="none" stroke="'+TH.ring+'" stroke-width="5"/>'+
+   '<path d="'+arcs(d.P,r0-6)+'" stroke="'+TH.patRing+'" stroke-width="5" fill="none"/>'+
+   '<path d="'+arcs(d.D,r0-14)+'" stroke="'+TH.psyRing+'" stroke-width="5" fill="none"/>'+
    '<circle cx="'+c+'" cy="'+(c-r0-1)+'" r="1.6" fill="'+TH.mute+'"/>'+
    P.map((p,i)=>'<path d="'+p.join("")+'" stroke="'+CC[i]+'" stroke-width="'+[.6,.8,1.1][i]+'" stroke-opacity="'+[.7,.75,.95][i]+'" fill="none"/>').join("")+
    '<circle cx="'+c+'" cy="'+c+'" r="3" fill="'+GC[d.g]+'"/></svg>'}
+const nz=v=>isFinite(v)?v:-1;
+function skyOrder(g){return DATA.filter(d=>d.g==g).sort((a,b)=>sortK=="n"?b.Sf.length-a.Sf.length:sortK=="med"?nz(b.med)-nz(a.med):b.T-a.T)}
 function buildSky(){skyBuilt=true;const box=$("#skyGrid");box.innerHTML="";
-  ORDER.forEach(g=>{const ds=DATA.filter(d=>d.g==g).sort((a,b)=>sortK=="n"?b.S.length-a.S.length:sortK=="med"?b.med-a.med:b.T-a.T);
+  ORDER.forEach(g=>{const ds=skyOrder(g);
     const wrap=document.createElement("div");wrap.className="grp";
-    wrap.innerHTML='<h3 style="color:'+GC[g]+'">'+GN[g]+'<small>'+ds.length+' interviews · '+ds.reduce((a,d)=>a+d.S.length,0).toLocaleString("en")+' silences</small></h3>';
+    wrap.innerHTML='<h3 style="color:'+GC[g]+'">'+GN[g]+'<small>'+ds.length+' interviews · '+ds.reduce((a,d)=>a+d.Sf.length,0).toLocaleString("en")+' silences</small></h3>';
     const grid=document.createElement("div");grid.className="grid";
-    ds.forEach(d=>{const el=document.createElement("div");el.className="clock";el.innerHTML=clockSVG(d)+'<div><b>'+d.id+'</b> · '+d.S.length+'</div>';
-      el.onmousemove=e=>showTip(e,'<b>'+d.id+'</b> ('+d.g+')<br>'+fmtT(d.T)+' long<br>'+d.S.length+' silences<br>median '+fmtS(d.med)+' · longest '+fmtS(d.max)+'<br><span style="color:var(--mute)">click to listen</span>');
+    ds.forEach(d=>{const el=document.createElement("div");el.className="clock";el.innerHTML=clockSVG(d)+'<div><b>'+d.id+'</b> · '+d.Sf.length+'</div>';
+      el.onmousemove=e=>showTip(e,'<b>'+d.id+'</b> ('+d.g+')<br>'+fmtT(d.T)+' long<br>'+d.Sf.length+' silences<br>median '+fmtS(d.med)+' · longest '+fmtS(d.max)+'<br><span style="color:var(--mute)">click to listen</span>');
       el.onmouseleave=hideTip;
-      el.onclick=()=>{hideTip();const s=d.S.reduce((a,s)=>s[1]>a[1]?s:a,d.S[0]||[0,0]);show("listen");load(d,Math.max(0,s[0]-6))};
+      el.onclick=()=>{hideTip();const s=d.Sf.reduce((a,s)=>s[1]>a[1]?s:a,d.Sf[0]||[0,0]);show("listen");load(d,Math.max(0,s[0]-6))};
       grid.appendChild(el)});
     wrap.appendChild(grid);box.appendChild(wrap)})}
 
 /* ---------- 3. WHAT DO YOU COUNT ---------- */
 const sw=$("#swarm");let wx,SWW=800,SWH=540,parts=null,ivs=[],mode=0,prog=0,animFrom=0,animT0=0,hoverIv=null;
-const PVAL=["p < 10⁻¹²⁰","p = 0.14"];
 const ly=v=>Math.log10(v),YMIN=.08,YMAX=20;
 function Y(v){const top=24,bot=SWH-40;return bot-(ly(Math.min(YMAX,Math.max(YMIN,v)))-ly(YMIN))/(ly(YMAX)-ly(YMIN))*(bot-top)}
-function colX(g){const L=70,R=SWW-20;return L+(ORDER.indexOf(g)+.5)*(R-L)/3}
-function initSwarm(){SWW=$("#swarmBox").clientWidth;SWH=Math.max(360,Math.min(600,avail()-110));wx=hi(sw,SWW,SWH);const cw=(SWW-90)/3;
+function colX(g){const L=70,R=SWW-20;return L+(ORDER.indexOf(g)+.5)*(R-L)/ORDER.length}
+/* tests on the current filter: pooled silences, and one median per interview */
+function tests(){return [kw(ORDER.map(g=>DATA.filter(d=>d.g==g).flatMap(d=>d.Sf.map(s=>s[1])))),
+  kw(ORDER.map(g=>DATA.filter(d=>d.g==g&&d.Sf.length).map(d=>d.med)))]}
+/* sensitivity: the same comparison for a range of minimum durations (position filter kept) */
+const TS=Array.from({length:31},(_,i)=>sliderToS(i*100/30));
+let sensKey=null,SENS=[];
+function sens(){if(sensKey===FPOS)return SENS;sensKey=FPOS;
+  SENS=TS.map(th=>{const meds={};ORDER.forEach(g=>meds[g]=DATA.filter(d=>d.g==g).map(d=>median(d.S.filter(s=>s[1]>=th-1e-9&&(FPOS<0||s[2]==FPOS)).map(s=>s[1]))).filter(isFinite));
+    const r=kw(ORDER.map(g=>meds[g]));return {th,r,p:pNum(r),gm:Object.fromEntries(ORDER.map(g=>[g,median(meds[g])])),ni:Object.fromEntries(ORDER.map(g=>[g,meds[g].length]))}});
+  return SENS}
+function initSwarm(){SWW=$("#swarmBox").clientWidth;SWH=Math.max(360,Math.min(600,avail()-110));wx=hi(sw,SWW,SWH);const cw=(SWW-90)/ORDER.length;
   let rnd=1;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
   ivs=[];parts=[];
-  ORDER.forEach(g=>{const ds=DATA.filter(d=>d.g==g),all=ds.flatMap(d=>d.S.map(s=>s[1]));
+  ORDER.forEach(g=>{const ds=DATA.filter(d=>d.g==g&&d.Sf.length),all=ds.flatMap(d=>d.Sf.map(s=>s[1]));
     const NB=48,h=new Array(NB).fill(0),bi=v=>Math.max(0,Math.min(NB-1,Math.floor((ly(Math.max(YMIN,v))-ly(YMIN))/(ly(YMAX)-ly(YMIN))*NB)));
     all.forEach(v=>h[bi(v)]++);const sm=h.map((_,i)=>(h[i-1]||0)*.25+h[i]*.5+(h[i+1]||0)*.25),mxh=Math.max(...sm);
     ds.sort((a,b)=>a.med-b.med).forEach((d,k)=>{const iv={d,x:colX(g)+(R()-.5)*cw*.5,y:Y(d.med)};ivs.push(iv);
-      d.S.forEach(s=>{const w=Math.max(.05,sm[bi(s[1])]/mxh);parts.push({ax:colX(g)+(R()-.5)*cw*.92*w,ay:Y(s[1])+(R()-.5)*2,iv,del:R()*.45,g})})})});
+      d.Sf.forEach(s=>{const w=Math.max(.05,sm[bi(s[1])]/mxh);parts.push({ax:colX(g)+(R()-.5)*cw*.92*w,ay:Y(s[1])+(R()-.5)*2,iv,del:R()*.45,g})})})});
   drawSwarm();writeCount()}
 $$("#mode button").forEach(b=>b.onclick=()=>{const m=+b.dataset.m;if(m==mode)return;mode=m;$$("#mode button").forEach(x=>x.classList.toggle("on",x==b));animFrom=prog;animT0=performance.now();requestAnimationFrame(anim);writeCount()});
 function anim(ts){const target=mode,dur=1900,q=Math.min(1,(ts-animT0)/dur);prog=animFrom+(target-animFrom)*q;drawSwarm();if(q<1)requestAnimationFrame(anim)}
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-function groupMed(g,m){return m?median(DATA.filter(d=>d.g==g).map(d=>d.med)):median(DATA.filter(d=>d.g==g).flatMap(d=>d.S.map(s=>s[1])))}
-const GMED={AR:[groupMed("AR",0),groupMed("AR",1)],NAR:[groupMed("NAR",0),groupMed("NAR",1)],FEP:[groupMed("FEP",0),groupMed("FEP",1)]};
+function groupMed(g,m){return m?median(DATA.filter(d=>d.g==g&&d.Sf.length).map(d=>d.med)):median(DATA.filter(d=>d.g==g).flatMap(d=>d.Sf.map(s=>s[1])))}
 function drawSwarm(){if(!wx)return;const x=wx,W=SWW,H=SWH,L=70,R=W-20;x.clearRect(0,0,W,H);
   x.font="12px system-ui,sans-serif";x.textBaseline="middle";
   [.1,.2,.5,1,2,5,10,20].forEach(v=>{const y=Y(v),ref=v==.2||v==2;x.fillStyle=ref?TH.ref:TH.grid;x.fillRect(L,y,R-L,1);x.fillStyle=TH.tick;x.textAlign="right";x.fillText(v<1?(v*1000)+" ms":v+" s",L-10,y)});
@@ -412,45 +612,90 @@ function drawSwarm(){if(!wx)return;const x=wx,W=SWW,H=SWH,L=70,R=W-20;x.clearRec
   if(da>0)ivs.forEach(iv=>{x.globalAlpha=da;x.fillStyle=GC[iv.d.g];x.strokeStyle=iv==hoverIv?TH.ink:TH.bg;x.lineWidth=iv==hoverIv?2:1.2;x.beginPath();x.arc(iv.x,iv.y,5.5,0,7);x.fill();x.stroke()});
   x.globalAlpha=1;
   // group medians
-  ORDER.forEach(g=>{const m=GMED[g][0]+(GMED[g][1]-GMED[g][0])*ease(e),y=Y(m),cx=colX(g),hw=(W-90)/6*.7;
+  ORDER.forEach(g=>{if(!isFinite(GMED[g][0])||!isFinite(GMED[g][1]))return;const m=GMED[g][0]+(GMED[g][1]-GMED[g][0])*ease(e),y=Y(m),cx=colX(g),hw=(W-90)/(2*ORDER.length)*.7;
     x.strokeStyle=TH.med;x.lineWidth=2.5;x.beginPath();x.moveTo(cx-hw,y);x.lineTo(cx+hw,y);x.stroke();
     x.fillStyle=TH.med;x.textAlign="left";x.font="600 12px system-ui,sans-serif";x.fillText(m.toFixed(2)+" s",cx+hw+4,y-9);x.font="12px system-ui,sans-serif"})}
 sw.onmousemove=e=>{if(prog<.9){hoverIv=null;hideTip();return}const r=sw.getBoundingClientRect(),mx_=e.clientX-r.left,my=e.clientY-r.top;
   let best=null,bd=81;ivs.forEach(iv=>{const dd=(iv.x-mx_)**2+(iv.y-my)**2;if(dd<bd){bd=dd;best=iv}});
   if(best!=hoverIv){hoverIv=best;drawSwarm()}
-  if(best)showTip(e,'<b>'+best.d.id+'</b> ('+best.d.g+')<br>'+best.d.S.length+' silences<br>median '+fmtS(best.d.med)+'<br><span style="color:var(--mute)">click to listen</span>');else hideTip()};
+  if(best)showTip(e,'<b>'+best.d.id+'</b> ('+best.d.g+')<br>'+best.d.Sf.length+' silences<br>median '+fmtS(best.d.med)+'<br><span style="color:var(--mute)">click to listen</span>');else hideTip()};
 sw.onmouseleave=()=>{hoverIv=null;hideTip();drawSwarm()};
 sw.onclick=()=>{if(hoverIv){const d=hoverIv.d;hideTip();show("listen");load(d,0)}};
-function writeCount(){const ar=DATA.filter(d=>d.g=="AR").sort((a,b)=>b.S.length-a.S.length),tot=ar.reduce((a,d)=>a+d.S.length,0),top5=ar.slice(0,5).reduce((a,d)=>a+d.S.length,0);
-  const meds=m=>'<div class="medrow">'+ORDER.map(g=>'<div><b style="color:'+GC[g]+'">'+GMED[g][m].toFixed(2)+' s</b><span style="color:'+GC[g]+'">'+g+'</span></div>').join("")+'</div>';
+function writeCount(){
+  const [t0,t1]=tests(),nIv=DATA.filter(d=>d.Sf.length).length;
+  const big=ORDER.map(g=>[g,DATA.filter(d=>d.g==g).reduce((a,d)=>a+d.Sf.length,0)]).sort((a,b)=>b[1]-a[1])[0][0];
+  const bg=DATA.filter(d=>d.g==big).sort((a,b)=>b.Sf.length-a.Sf.length),tot=bg.reduce((a,d)=>a+d.Sf.length,0)||1,top5=bg.slice(0,5).reduce((a,d)=>a+d.Sf.length,0);
+  const fm=v=>isFinite(v)?v.toFixed(2)+' s':'–';
+  const meds=m=>'<div class="medrow">'+ORDER.map(g=>'<div><b style="color:'+GC[g]+'">'+fm(GMED[g][m])+'</b><span style="color:'+GC[g]+'">'+g+'</span></div>').join("")+'</div>';
+  const short=m=>ORDER.filter(g=>isFinite(GMED[g][m])).sort((a,b)=>GMED[a][m]-GMED[b][m])[0];
+  const spread=m=>{const v=ORDER.map(g=>GMED[g][m]).filter(isFinite);return Math.max(...v)-Math.min(...v)};
+  const p0=pNum(t0),p1=pNum(t1),dflt=isDefault();
+  const filt=dflt?'':'<p style="color:var(--mute);font-size:13px">Counting '+filterLabel()+'.</p>';
+  const sensBlock='<p style="margin:18px 0 4px;color:var(--ink)"><b style="font-weight:600">Does the threshold matter?</b></p><canvas id="sensCv"></canvas>'+
+   '<p style="color:var(--mute);font-size:12.5px;margin-top:4px">For each minimum duration: top, the per-interview test (dashed line: p = 0.05); bottom, the median of interview medians per group. The vertical line is the current setting; click the chart to move to another threshold.</p>';
   $("#countTxt").innerHTML=mode==0?
-   '<h2>One dot per silence.</h2><p>All 13,165 silences, pooled. Median duration per group:</p>'+meds(0)+
-   '<p>AR silences look clearly shorter, and with thousands of observations the test is overwhelming: <span class="pv">Kruskal–Wallis '+PVAL[0]+'</span>.</p>'+
-   '<p>But the dots are not independent. Just 5 of the 40 AR interviews produce <span class="pv">'+Math.round(top5/tot*100)+'%</span> of all AR silences, and all five were annotated by people who marked silences very finely, including many under 200 ms. Who annotated weighs heavily on this picture.</p><p class="big">Now press “Count interviews”.</p>'
-  :'<h2>One dot per interview.</h2><p>Each interview is summarised by its median silence and counts once. Median of the interview medians:</p>'+meds(1)+
-   '<p>The gap shrinks and is no longer significant: <span class="pv">Kruskal–Wallis on 56 interviews, '+PVAL[1]+'</span>.</p>'+
-   '<p>Same data, different conclusion. The unit of analysis is a modelling choice. Most of the variation lies within interviews, and about a quarter of it lines up with who annotated, not with the clinical group.</p><p style="color:var(--mute);font-size:13px">Hover a dot to see the interview, click to listen to it.</p>'}
+   '<h2>One dot per silence.</h2>'+filt+'<p>All '+NTOT.toLocaleString("en")+' silences, pooled. Median duration per group:</p>'+meds(0)+
+   '<p>'+(p0<.05?short(0)+' silences look shortest, and with thousands of observations the test is overwhelming: ':'Even with thousands of observations the test reads: ')+'<span class="pv">Kruskal–Wallis '+fmtP(t0)+'</span>.</p>'+
+   '<p>But the dots are not independent. Just 5 of the '+bg.length+' '+big+' interviews produce <span class="pv">'+Math.round(top5/tot*100)+'%</span> of all '+big+' silences'+
+   (dflt&&big=="AR"?', and all five were annotated by people who marked silences very finely, including many under 200 ms. Who annotated weighs heavily on this picture.':'. A few interviews weigh heavily on this picture.')+'</p><p class="big">Now press “Count interviews”.</p>'+sensBlock
+  :'<h2>One dot per interview.</h2>'+filt+'<p>Each interview is summarised by its median silence and counts once. Median of the interview medians:</p>'+meds(1)+
+   '<p>'+(spread(1)<spread(0)?'The gap shrinks':'The gap does not shrink')+(p1<.05?' but the test is still significant':' and is no longer significant')+': <span class="pv">Kruskal–Wallis on '+nIv+' interviews, '+fmtP(t1)+'</span>.</p>'+
+   '<p>'+(p0<.05&&p1>=.05?'Same data, different conclusion. ':'')+'The unit of analysis is a modelling choice.'+(dflt?' Most of the variation lies within interviews, and about a quarter of it lines up with who annotated, not with the clinical group.':'')+'</p><p style="color:var(--mute);font-size:13px">Hover a dot to see the interview, click to listen to it.</p>'+sensBlock;
+  drawSens()}
+let sensHit=null;
+function drawSens(){const cv=$("#sensCv");if(!cv)return;const W=Math.max(240,$("#countTxt").clientWidth-8),H=230,x=hi(cv,W,H),L=44,R=W-10,S=sens();
+  const lx0=Math.log10(TS[0]),lx1=Math.log10(TS[TS.length-1]),X=v=>L+(Math.log10(v)-lx0)/(lx1-lx0)*(R-L);
+  const ps=S.map(s=>s.p).filter(isFinite),pmin=Math.min(.001,...ps),ly0=Math.floor(Math.log10(pmin)),Yp=v=>22+(0-Math.log10(v))/(0-ly0)*80;
+  const ms=S.flatMap(s=>ORDER.map(g=>s.gm[g])).filter(isFinite),m0=Math.min(...ms)*.9,m1=Math.max(...ms)*1.1,Ym=v=>212-(Math.log10(v)-Math.log10(m0))/(Math.log10(m1)-Math.log10(m0))*84;
+  x.clearRect(0,0,W,H);x.font="11px system-ui,sans-serif";x.textBaseline="middle";
+  // p panel
+  for(let e=0;e>=ly0;e--){const y=Yp(Math.pow(10,e));x.fillStyle=TH.grid;x.fillRect(L,y,R-L,1);x.fillStyle=TH.tick;x.textAlign="right";x.fillText(e==0?"1":e==-1?"0.1":e==-2?"0.01":"10"+String(e).split("").map(c=>SUP[c]).join(""),L-6,y)}
+  x.strokeStyle=TH.ref;x.setLineDash([4,4]);x.beginPath();x.moveTo(L,Yp(.05));x.lineTo(R,Yp(.05));x.stroke();x.setLineDash([]);
+  x.strokeStyle=TH.ink;x.lineWidth=1.8;x.beginPath();S.forEach((s,i)=>{if(!isFinite(s.p))return;const xx=X(s.th),yy=Yp(Math.max(pmin,s.p));i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.stroke();
+  x.fillStyle=TH.mute;x.textAlign="left";x.fillText("p, one median per interview",L+4,7);
+  // medians panel
+  [.1,.2,.5,1,1.5,2,3,4,5].forEach(v=>{if(v<m0||v>m1)return;const y=Ym(v);x.fillStyle=TH.grid;x.fillRect(L,y,R-L,1);x.fillStyle=TH.tick;x.textAlign="right";x.fillText(v<1?v*1000+" ms":v+" s",L-6,y)});
+  ORDER.forEach(g=>{x.strokeStyle=GC[g];x.lineWidth=2;x.beginPath();let st=false;S.forEach(s=>{const v=s.gm[g];if(!isFinite(v))return;const xx=X(s.th),yy=Ym(v);st?x.lineTo(xx,yy):x.moveTo(xx,yy);st=true});x.stroke()});
+  x.fillStyle=TH.mute;x.textAlign="left";x.fillText("group median of interview medians",L+4,118);
+  // x axis
+  x.textAlign="center";[.1,.2,.5,1,2].forEach(v=>{x.fillStyle=TH.tick;x.fillText(v<1?v*1000+" ms":v+" s",X(v),H-6)});
+  // current setting
+  const cx=X(Math.min(FMAX,Math.max(TS[0],FMIN)));x.fillStyle=TH.cc[1];x.fillRect(cx-1,8,2,H-24);
+  sensHit={X,L,R,S}}
+document.addEventListener("mousemove",e=>{if(!e.target||e.target.id!="sensCv"||!sensHit)return;const r=e.target.getBoundingClientRect(),mx_=e.clientX-r.left;
+  let bi=0,bd=1e9;sensHit.S.forEach((s,i)=>{const d=Math.abs(sensHit.X(s.th)-mx_);if(d<bd){bd=d;bi=i}});const s=sensHit.S[bi];
+  showTip(e,'<b>Silences ≥ '+fmtMs(s.th)+'</b><br>per interview: '+fmtP(s.r)+'<br>'+ORDER.map(g=>'<span style="color:'+GC[g]+'">'+g+'</span> '+(isFinite(s.gm[g])?s.gm[g].toFixed(2)+' s':'–')+' ('+s.ni[g]+' interviews)').join('<br>')+'<br><span style="color:var(--mute)">click to use this threshold</span>')});
+document.addEventListener("mouseout",e=>{if(e.target&&e.target.id=="sensCv")hideTip()});
+document.addEventListener("click",e=>{if(!e.target||e.target.id!="sensCv"||!sensHit)return;const r=e.target.getBoundingClientRect(),mx_=e.clientX-r.left;
+  let bi=0,bd=1e9;sensHit.S.forEach((s,i)=>{const d=Math.abs(sensHit.X(s.th)-mx_);if(d<bd){bd=d;bi=i}});
+  FMIN=TS[bi];$("#fMin").value=Math.round(bi*100/(TS.length-1));refilter()});
 
 /* ---------- 4. PROFILES ---------- */
 const NG=220,LX0=Math.log10(.08),LX1=Math.log10(20),GX=Array.from({length:NG},(_,i)=>LX0+(LX1-LX0)*i/(NG-1));
 function kde(vals){const l=vals.map(v=>Math.log10(Math.max(.08,v))),n=l.length;if(n<2)return GX.map(()=>0);
   const m=l.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(l.reduce((a,b)=>a+(b-m)**2,0)/(n-1))||.1,bw=Math.max(.04,1.06*sd*Math.pow(n,-.2)),k=1/(n*bw*Math.sqrt(2*Math.PI));
   return GX.map(x=>{let s=0;for(const v of l){const z=(x-v)/bw;if(z>-5&&z<5)s+=Math.exp(-.5*z*z)}return s*k})}
-DATA.forEach(d=>{d.kde=kde(d.S.map(s=>s[1]));const n=d.S.length||1;d.cls=[0,1,2].map(c=>d.S.filter(s=>CL(s[1])==c).length/n*100)});
-const GK={};ORDER.forEach(g=>{const ds=DATA.filter(d=>d.g==g);GK[g]=GX.map((_,i)=>ds.reduce((a,d)=>a+d.kde[i],0)/ds.length)});
-const pA=$("#pA"),pB=$("#pB");let pShow={AR:false,NAR:false,FEP:false},px;
-[pA,pB].forEach((s,j)=>{if(j){const o=document.createElement("option");o.value="";o.textContent="(none)";s.appendChild(o)}
-  ORDER.forEach(g=>{const og=document.createElement("optgroup");og.label=GN[g];DATA.filter(d=>d.g==g).forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.id+" · "+d.S.length+" silences";og.appendChild(o)});s.appendChild(og)});
-  s.onchange=()=>{if(s==pA){pause();load(byId[pA.value],0);syncG()}drawProf()}});
-pA.value=cur.id;pB.value="";
-function syncG(){const g=byId[pA.value].g;ORDER.forEach(k=>pShow[k]=k==g);buildChips()}
-function buildChips(){$("#pG").innerHTML=ORDER.map(g=>'<label><input type="checkbox" data-g="'+g+'"'+(pShow[g]?" checked":"")+'><span style="color:'+GC[g]+'">'+g+'</span></label>').join("");
-  $$("#pG input").forEach(c=>c.onchange=()=>{pShow[c.dataset.g]=c.checked;drawProf()})}
+/* Profiles and Context share one selection: interview A, interview B, groups shown */
+const pA=$("#pA"),pB=$("#pB"),cA=$("#cA"),cB=$("#cB");let pShow=Object.fromEntries(ORDER.map(g=>[g,false])),cShow=Object.fromEntries(ORDER.map(g=>[g,false])),px;
+const redrawSel=()=>{if(view=="prof")drawProf();if(view=="ctx")drawCtx()};
+[pA,pB,cA,cB].forEach(s=>{const isB=s==pB||s==cB;{const o=document.createElement("option");o.value="";o.textContent="(none)";s.appendChild(o)}
+  ORDER.forEach(g=>{const og=document.createElement("optgroup");og.label=GN[g];DATA.filter(d=>d.g==g).forEach(d=>{const o=document.createElement("option");o.value=d.id;og.appendChild(o)});s.appendChild(og)});
+  /* Profiles follows Listen; Context has its own selection and starts empty */
+  s.onchange=()=>{if(s==cA||s==cB){drawCtx();return}
+    if(s==pA){if(s.value){pause();load(byId[s.value],0);syncG()}else if(!ORDER.some(g=>pShow[g])){ORDER.forEach(g=>pShow[g]=true);buildChips()}}drawProf()}});
+pA.value=cur.id;pB.value="";cA.value="";cB.value="";
+function relabel(){$$("select option").forEach(o=>{const d=byId[o.value];if(!d)return;o.textContent=d.id+" · "+d.Sf.length+" silences"+(o.dataset.k?" · "+fmtT(d.T):"")})}
+function syncG(){if(!pA.value)return;const g=byId[pA.value].g;ORDER.forEach(k=>pShow[k]=k==g);buildChips()}
+function buildChips(){const h=sh=>ORDER.map(g=>'<label><input type="checkbox" data-g="'+g+'"'+(sh[g]?" checked":"")+'><span style="color:'+GC[g]+'">'+g+'</span></label>').join("");
+  $("#pG").innerHTML=h(pShow);$("#cG").innerHTML=h(cShow);
+  $$("#pG input").forEach(c=>c.onchange=()=>{pShow[c.dataset.g]=c.checked;drawProf()});
+  $$("#cG input").forEach(c=>c.onchange=()=>{cShow[c.dataset.g]=c.checked;drawCtx()})}
 syncG();
 function drawProf(){const box=$("#profBox");if(!box.clientWidth)return;const W=box.clientWidth,H=Math.max(320,Math.min(520,avail()-190));px=hi($("#profCv"),W,H);const x=px,L=56,R=W-20,T=20,B=H-48;
-  const A=byId[pA.value],Bv=pB.value?byId[pB.value]:null;
+  const A=pA.value?byId[pA.value]:null,Bv=pB.value?byId[pB.value]:null;
   const X=i=>L+(GX[i]-LX0)/(LX1-LX0)*(R-L),XV=v=>L+(Math.log10(v)-LX0)/(LX1-LX0)*(R-L);
-  let ym=Math.max(...A.kde);if(Bv)ym=Math.max(ym,...Bv.kde);ORDER.forEach(g=>{if(pShow[g])ym=Math.max(ym,...GK[g])});ym*=1.15;
+  /* the scale covers every curve drawn, grey ones included, so no peak is cut off */
+  let ym=0;DATA.forEach(d=>{if(d.Sf.length>1)ym=Math.max(ym,...d.kde)});ORDER.forEach(g=>{if(pShow[g])ym=Math.max(ym,...GK[g])});ym=(ym||1)*1.08;
   const Y=v=>B-v/ym*(B-T);
   x.clearRect(0,0,W,H);x.font="12px system-ui,sans-serif";x.textBaseline="middle";
   [.1,.2,.5,1,2,5,10,20].forEach(v=>{const xx=XV(v),ref=v==.2||v==2;x.fillStyle=ref?TH.ref:TH.grid;x.fillRect(xx,T,1,B-T);x.fillStyle=TH.tick;x.textAlign="center";x.fillText(v<1?(v*1000)+" ms":v+" s",xx,B+16)});
@@ -461,24 +706,173 @@ function drawProf(){const box=$("#profBox");if(!box.clientWidth)return;const W=b
   DATA.forEach(d=>{if(d!==A&&d!==Bv)line(d.kde,TH.psy,1,null,.45)});
   ORDER.forEach(g=>{if(!pShow[g])return;x.globalAlpha=.12;x.fillStyle=GC[g];x.beginPath();x.moveTo(X(0),Y(0));GK[g].forEach((v,i)=>x.lineTo(X(i),Y(v)));x.lineTo(X(NG-1),Y(0));x.fill();x.globalAlpha=1;line(GK[g],GC[g],3,null,1)});
   if(Bv)line(Bv.kde,TH.ink,2.2,[6,5],1);
-  line(A.kde,TH.ink,2.6,null,1);
+  if(A)line(A.kde,TH.ink,2.6,null,1);
   x.restore();
   // labels
   const lab=(d,dash)=>{let i=d.kde.indexOf(Math.max(...d.kde));x.fillStyle=TH.ink;x.textAlign="left";x.font="600 12px system-ui,sans-serif";x.fillText(d.id+(dash?" (dashed)":""),Math.min(R-110,X(i)+8),Math.max(T+6,Y(d.kde[i])-10));x.font="12px system-ui,sans-serif"};
-  lab(A,false);if(Bv)lab(Bv,true);
+  if(A)lab(A,false);if(Bv)lab(Bv,true);
   writeProf(A,Bv)}
-function writeProf(A,Bv){const f=v=>v.toFixed(1)+"%",gs=ORDER.filter(g=>pShow[g]);
-  const gm=g=>{const ds=DATA.filter(d=>d.g==g);return [0,1,2].map(c=>ds.reduce((a,d)=>a+d.cls[c],0)/ds.length)};
-  const rows=[[A.id,A.S.length,A.med,A.cls,null]];if(Bv)rows.push([Bv.id+" - -",Bv.S.length,Bv.med,Bv.cls,null]);
-  gs.forEach(g=>rows.push([g+"*","",median(DATA.filter(d=>d.g==g).map(d=>d.med)),gm(g),GC[g]]));
-  $("#profTxt").innerHTML='<h2>'+A.id+'</h2><p>'+GN[A.g]+' · '+fmtT(A.T)+' · '+A.S.length+' silences.</p>'+
-   '<table class="ptab"><tr><th></th><th>n</th><th>median</th><th>&lt;0.2 s</th><th>0.2–2 s</th><th>&gt;2 s</th></tr>'+
-   rows.map(r=>'<tr><td'+(r[4]?' style="color:'+r[4]+'"':'')+'>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2].toFixed(2)+' s</td><td>'+f(r[3][0])+'</td><td>'+f(r[3][1])+'</td><td>'+f(r[3][2])+'</td></tr>').join("")+'</table>'+
+function writeProf(A,Bv){const f=v=>isFinite(v)?v.toFixed(1)+"%":"–",gs=ORDER.filter(g=>pShow[g]);
+  const gm=g=>{const ds=DATA.filter(d=>d.g==g&&d.Sf.length);return [0,1,2].map(c=>ds.reduce((a,d)=>a+d.cls[c],0)/ds.length)};
+  const rows=A?[[A.id,A.Sf.length,A.med,A.cls,null]]:[];if(Bv)rows.push([Bv.id+" - -",Bv.Sf.length,Bv.med,Bv.cls,null]);
+  gs.forEach(g=>rows.push([g+"*","",GMED[g][1],gm(g),GC[g]]));
+  const head=A?'<h2>'+A.id+'</h2><p>'+GN[A.g]+' · '+fmtT(A.T)+' · '+A.Sf.length+' silences'+(isDefault()?'':' ('+filterLabel()+')')+'.</p>':'<h2>'+(Bv?Bv.id:gs.length?gs.join(" · "):"No selection")+'</h2><p>'+(Bv||gs.length?'':'Choose an interview or tick a group.')+(isDefault()?'':' Counting '+filterLabel()+'.')+'</p>';
+  $("#profTxt").innerHTML=head+
+   (rows.length?'<table class="ptab"><tr><th></th><th>n</th><th>median</th><th>&lt;0.2 s</th><th>0.2–2 s</th><th>&gt;2 s</th></tr>'+
+   rows.map(r=>'<tr><td'+(r[4]?' style="color:'+r[4]+'"':'')+'>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(isFinite(r[2])?r[2].toFixed(2)+' s':'–')+'</td><td>'+f(r[3][0])+'</td><td>'+f(r[3][1])+'</td><td>'+f(r[3][2])+'</td></tr>').join("")+'</table>':'')+
    (gs.length?'<p style="color:var(--mute);font-size:12.5px">* group rows: median of the interview medians; shares averaged across interviews, each counting once.</p>':'')+
    '<p>Read the grey curves first: the spread between interviews of the same group is usually wider than the gap between groups.</p>'+
-   '<p><a href="#" id="pListen" style="color:var(--s1)">Listen to '+A.id+' →</a>'+(Bv?'<br><a href="#" id="pListenB" style="color:var(--s1)">Listen to '+Bv.id+' →</a>':'')+'</p>';
-  $("#pListen").onclick=e=>{e.preventDefault();show("listen");load(A,0)};
+   '<p>'+(A?'<a href="#" id="pListen" style="color:var(--s1)">Listen to '+A.id+' →</a>':'')+(Bv?(A?'<br>':'')+'<a href="#" id="pListenB" style="color:var(--s1)">Listen to '+Bv.id+' →</a>':'')+'</p>';
+  if(A)$("#pListen").onclick=e=>{e.preventDefault();show("listen");load(A,0)};
   if(Bv)$("#pListenB").onclick=e=>{e.preventDefault();show("listen");load(Bv,0)}}
+
+/* ---------- 5. CONTEXT ---------- */
+const DIMS=[
+ {name:"Position in the patient’s turn",cats:["within the turn","turn-initial","outside the patient’s turn"],f:s=>s[2]},
+ {name:"Filled pause (“euh”) next to the silence",cats:["none","just before","just after","on both sides"],f:s=>s[3]},
+ {name:"Psychiatrist speech within 1 s",cats:["none","ends just before","starts just after","both"],f:s=>s[4]}];
+function seriesSel(){const A=cA.value?byId[cA.value]:null,out=A?[{key:A.id,short:A.id,col:TH.ink,ds:[A]}]:[];
+  if(cB.value){const B=byId[cB.value];out.push({key:B.id,short:B.id,col:TH.ink,ds:[B],hollow:true})}
+  ORDER.forEach(g=>{if(cShow[g])out.push({key:g,short:g,col:GC[g],ds:DATA.filter(d=>d.g==g),grp:true})});return out}
+/* quantiles with each interview weighted equally (a single interview: ordinary quantiles) */
+function ctxStats(ds,f,cat){const pts=[],sh=[];let n=0,ni=0;
+  ds.forEach(d=>{if(!d.Sf.length)return;const v=d.Sf.filter(s=>f(s)==cat).map(s=>s[1]);sh.push(v.length/d.Sf.length);n+=v.length;if(v.length){ni++;const w=1/v.length;v.forEach(x=>pts.push([x,w]))}});
+  pts.sort((a,b)=>a[0]-b[0]);const W=pts.reduce((a,p)=>a+p[1],0);
+  const q=p=>{if(!pts.length)return NaN;let c=0;for(const [v,w] of pts){c+=w;if(c>=p*W-1e-9)return v}return pts[pts.length-1][0]};
+  return {n,ni,share:sh.length?sh.reduce((a,b)=>a+b,0)/sh.length*100:NaN,p10:q(.1),q25:q(.25),med:q(.5),q75:q(.75),p90:q(.9)}}
+let ctxHits=[];
+function drawCtx(){const box=$("#ctxBox");if(!box.clientWidth)return;const W=box.clientWidth,SER=seriesSel(),ns=SER.length,rowH=ns*14+12;
+  let H=44;DIMS.forEach(dm=>H+=34+dm.cats.length*rowH);H+=44;
+  const x=hi($("#ctxCv"),W,H),L=Math.min(220,W*.28),R=W-140,XV=v=>L+(Math.log10(Math.max(.08,Math.min(20,v)))-LX0)/(LX1-LX0)*(R-L);
+  x.clearRect(0,0,W,H);x.font="12px system-ui,sans-serif";x.textBaseline="middle";ctxHits=[];
+  // legend
+  let lx=18;SER.forEach(se=>{x.globalAlpha=1;x.strokeStyle=se.col;x.fillStyle=se.col;x.lineWidth=1.5;
+    if(se.hollow)x.strokeRect(lx+.5,10.5,14,8);else{x.globalAlpha=.4;x.fillRect(lx,10,15,9);x.globalAlpha=1;x.strokeRect(lx+.5,10.5,14,8)}
+    x.textAlign="left";x.fillText(se.short+(se.grp?" (each interview counts once)":"")+(se.hollow?" (hollow)":""),lx+20,15);lx+=x.measureText(se.short+(se.grp?" (each interview counts once)":"")+(se.hollow?" (hollow)":"")).width+44});
+  x.fillStyle=TH.mute;x.textAlign="left";x.fillText("median · share",R+12,15);
+  if(!ns)x.fillText("Choose an interview or tick a group above.",18,15);
+  const yTop=40,yBot=H-40;
+  [.1,.2,.5,1,2,5,10,20].forEach(v=>{const xx=XV(v),ref=v==.2||v==2;x.fillStyle=ref?TH.ref:TH.grid;x.fillRect(xx,yTop,1,yBot-yTop);x.fillStyle=TH.tick;x.textAlign="center";x.fillText(v<1?(v*1000)+" ms":v+" s",xx,yBot+14)});
+  x.fillText("silence duration (log scale)",(L+R)/2,yBot+32);
+  let y=yTop;
+  DIMS.forEach(dm=>{x.fillStyle=TH.ink;x.textAlign="left";x.font="600 13px system-ui,sans-serif";x.fillText(dm.name,18,y+18);x.font="12px system-ui,sans-serif";y+=34;
+    dm.cats.forEach((cn,ci)=>{x.fillStyle=TH.grid;x.fillRect(18,y,W-36,1);
+      const within=dm.f===DIMS[0].f&&ci==0;x.fillStyle=within?TH.ink:TH.mute;x.textAlign="left";x.fillText(cn,30,y+rowH/2);
+      SER.forEach((se,k)=>{const st=ctxStats(se.ds,dm.f,ci),yy=y+6+k*14+7;
+        ctxHits.push({y0:yy-7,y1:yy+7,se,st,cat:cn,dim:dm.name});
+        x.textAlign="left";x.fillStyle=se.col;
+        if(!st.n){x.globalAlpha=.6;x.fillText("–",R+12,yy);x.globalAlpha=1;return}
+        x.globalAlpha=st.n<5?.35:1;x.strokeStyle=se.col;x.lineWidth=1;
+        x.beginPath();x.moveTo(XV(st.p10),yy);x.lineTo(XV(st.p90),yy);x.stroke();
+        const b0=XV(st.q25),b1=Math.max(b0+1,XV(st.q75));
+        if(!se.hollow){x.globalAlpha*=.38;x.fillRect(b0,yy-4.5,b1-b0,9);x.globalAlpha=st.n<5?.35:1}
+        x.lineWidth=1.3;x.strokeRect(b0+.5,yy-4,b1-b0-1,8);
+        x.fillRect(XV(st.med)-1.25,yy-6.5,2.5,13);
+        x.globalAlpha=1;x.fillText(st.med.toFixed(2)+" s · "+Math.round(st.share)+"%",R+12,yy)});
+      y+=rowH})});
+  drawTime()}
+const ctxCv=$("#ctxCv");
+ctxCv.onmousemove=e=>{const r=ctxCv.getBoundingClientRect(),my=e.clientY-r.top,h=ctxHits.find(h=>my>=h.y0&&my<h.y1);if(!h){hideTip();return}const s=h.st,se=h.se;
+  showTip(e,'<b>'+se.short+'</b> · '+h.cat+'<br><span style="color:var(--mute)">'+h.dim+'</span><br>'+(s.n?'median '+s.med.toFixed(2)+' s<br>middle half '+s.q25.toFixed(2)+' – '+s.q75.toFixed(2)+' s<br>10th–90th '+s.p10.toFixed(2)+' – '+s.p90.toFixed(2)+' s<br>':'')+
+   s.n+' silences'+(se.grp?' in '+s.ni+' interviews':'')+'<br>'+(isFinite(s.share)?s.share.toFixed(1)+'% of '+(se.grp?'each interview’s silences, on average':'its silences'):''))};
+ctxCv.onmouseleave=hideTip;
+
+/* over the interview */
+let tMet=0;
+$$("#tMet button").forEach(b=>b.onclick=()=>{tMet=+b.dataset.m;$$("#tMet button").forEach(x=>x.classList.toggle("on",x==b));drawTime()});
+function tcOf(d){const w=d.T/NB,cnt=new Array(NB).fill(0),vals=Array.from({length:NB},()=>[]);
+  d.Sf.forEach(s=>{const b=Math.min(NB-1,Math.floor(s[0]/w));cnt[b]++;vals[b].push(s[1])});
+  return [cnt.map((c,i)=>d.patBin[i]>=20?c/(d.patBin[i]/60):NaN),vals.map(v=>v.length>=3?median(v):NaN),vals.map(v=>v.length>=3?v.filter(x=>x>=2).length/v.length*100:NaN)]}
+function tcGroup(ds){const tc=ds.map(tcOf);return [0,1,2].map(m=>Array.from({length:NB},(_,i)=>{const v=tc.map(t=>t[m][i]).filter(isFinite);return !v.length?NaN:m==1?median(v):v.reduce((a,b)=>a+b,0)/v.length}))}
+const TMN=["silences per minute of patient speech","median silence duration","share of silences over 2 s"];
+let timeHit=null;
+function drawTime(){const box=$("#timeBox");if(!box.clientWidth)return;const W=box.clientWidth,H=320,x=hi($("#timeCv"),W,H),L=70,R=W-120,T=16,B=H-50,SER=seriesSel();
+  const all=DATA.map(d=>tcOf(d)[tMet]),sv=SER.map(se=>se.grp?tcGroup(se.ds)[tMet]:tcOf(se.ds[0])[tMet]);
+  const flat=all.flat().filter(isFinite).sort((a,b)=>a-b),q=flat[Math.floor(flat.length*.97)]||1,top=Math.max(q,...sv.flat().filter(isFinite))*1.08;
+  const lg=tMet==1,y0=lg?Math.max(.08,Math.min(...flat)):0,y1=lg?Math.max(...flat,...sv.flat().filter(isFinite))*1.1:top;
+  const Y=v=>lg?B-(Math.log10(v)-Math.log10(y0))/(Math.log10(y1)-Math.log10(y0))*(B-T):B-(v-y0)/(y1-y0)*(B-T);
+  const X=i=>L+(i+.5)/NB*(R-L);
+  x.clearRect(0,0,W,H);x.font="12px system-ui,sans-serif";x.textBaseline="middle";
+  const ticks=lg?[.1,.2,.5,1,2,5,10].filter(v=>v>=y0&&v<=y1):(()=>{const st=tMet==2?(y1>40?10:5):(y1>20?5:y1>8?2:1),a=[];for(let v=0;v<=y1;v+=st)a.push(v);return a})();
+  ticks.forEach(v=>{const y=Y(v);x.fillStyle=TH.grid;x.fillRect(L,y,R-L,1);x.fillStyle=TH.tick;x.textAlign="right";x.fillText(lg?(v<1?v*1000+" ms":v+" s"):tMet==2?v+"%":String(v),L-8,y)});
+  for(let i=0;i<=NB;i++){const xx=L+i/NB*(R-L);x.fillStyle=TH.grid;x.fillRect(xx,T,1,B-T);x.fillStyle=TH.tick;x.textAlign="center";x.fillText(i*10+"%",xx,B+16)}
+  x.fillText("position in the interview (share of its length)",(L+R)/2,B+36);
+  x.save();x.beginPath();x.rect(L,T-6,R-L,B-T+12);x.clip();
+  const path=(v,col,w,dash,alpha,dots)=>{x.globalAlpha=alpha;x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.beginPath();let st=false;
+    v.forEach((y,i)=>{if(!isFinite(y)){st=false;return}const yy=Y(Math.max(lg?y0:-1e9,y));st?x.lineTo(X(i),yy):x.moveTo(X(i),yy);st=true});x.stroke();x.setLineDash([]);
+    if(dots)v.forEach((y,i)=>{if(isFinite(y)){x.beginPath();x.arc(X(i),Y(y),3.2,0,7);x.fill()}});x.globalAlpha=1};
+  all.forEach(v=>path(v,TH.psy,1,null,.45,false));
+  SER.forEach((se,k)=>path(sv[k],se.col,se.grp?3:2.4,se.hollow?[6,5]:null,1,true));
+  x.restore();
+  // end-of-line labels, pushed apart so they never overlap
+  const labs=SER.map((se,k)=>{const v=sv[k];let i=NB-1;while(i>=0&&!isFinite(v[i]))i--;return i<0?null:{se,x:X(i)+10,y:Y(v[i])}}).filter(Boolean).sort((a,b)=>a.y-b.y);
+  labs.forEach((l,i)=>{if(i&&l.y<labs[i-1].y+15)l.y=labs[i-1].y+15});
+  const over=labs.length?labs[labs.length-1].y-(B-4):0;if(over>0)labs.forEach(l=>l.y-=over);
+  x.font="600 12px system-ui,sans-serif";x.textAlign="left";labs.forEach(l=>{x.fillStyle=l.se.col;x.fillText(l.se.short+(l.se.hollow?" (dashed)":""),Math.max(...labs.map(q=>q.x)),l.y)});x.font="12px system-ui,sans-serif";
+  x.fillStyle=TH.mute;x.textAlign="left";x.fillText(TMN[tMet]+(tMet==1?" (log scale)":"")+" · groups: "+(tMet==1?"median":"mean")+" across interviews; grey: single interviews",L,6);
+  if(!SER.length){x.fillStyle=TH.mute;x.textAlign="center";x.font="13px system-ui,sans-serif";x.fillText("Choose an interview or tick a group above.",(L+R)/2,(T+B)/2)}
+  timeHit={X,L,R,SER,sv}}
+const timeCv=$("#timeCv");
+timeCv.onmousemove=e=>{if(!timeHit)return;const r=timeCv.getBoundingClientRect(),mx_=e.clientX-r.left,{L,R,SER,sv}=timeHit;if(mx_<L||mx_>R){hideTip();return}
+  const i=Math.min(NB-1,Math.floor((mx_-L)/(R-L)*NB)),f=v=>!isFinite(v)?"–":tMet==0?v.toFixed(1)+" / min":tMet==1?v.toFixed(2)+" s":v.toFixed(0)+"%";
+  showTip(e,'<b>'+(i*10)+'–'+(i*10+10)+'% of the interview</b><br>'+SER.map((se,k)=>'<span style="color:'+(se.grp?se.col:'var(--ink)')+'">'+se.short+'</span> '+f(sv[k][i])).join('<br>'))};
+timeCv.onmouseleave=hideTip;
+
+/* ---------- export ---------- */
+function dl(name,data,type){const b=data instanceof Blob?data:new Blob([data],{type:type||"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const csvEsc=v=>{v=v==null||(typeof v=="number"&&!isFinite(v))?"":typeof v=="number"?String(Number.isInteger(v)?v:+v.toFixed(4)):String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCsv=rows=>"﻿"+rows.map(r=>r.map(csvEsc).join(",")).join("\r\n")+"\r\n";
+const fname=(base,ext)=>"shape-of-silence_"+base+"_"+filterTag()+"."+ext;
+const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const escX=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const POSC=["within turn","turn-initial","outside patient turn"],ADJC=["none","filled pause before","filled pause after","between filled pauses"],SPKC=["none","psychiatrist ends just before","psychiatrist starts just after","both"],CLC=["<200 ms","200 ms-2 s",">2 s"];
+function exportPng(cvs,redraw,base,title){RS=3;try{redraw();const s=RS,ws=cvs.map(c=>parseFloat(c.style.width)),hs=cvs.map(c=>parseFloat(c.style.height)),W=Math.max(...ws),cap=30,H=hs.reduce((a,b)=>a+b,0)+cap+12;
+    const o=document.createElement("canvas");o.width=Math.round(W*s);o.height=Math.round(H*s);const x=o.getContext("2d");x.scale(s,s);x.fillStyle=cssVar("--panel")||TH.bg;x.fillRect(0,0,W,H);
+    let y=8;cvs.forEach((c,i)=>{x.drawImage(c,0,y,ws[i],hs[i]);y+=hs[i]});
+    x.fillStyle=TH.mute;x.font="12px system-ui,sans-serif";x.textBaseline="middle";x.fillText("The Shape of Silence · "+title+" · "+filterLabel()+" · "+DATA.length+" interviews",16,y+cap/2);
+    o.toBlob(b=>dl(fname(base,"png"),b),"image/png")}finally{RS=null;redraw()}}
+function ivRows(){const h=["interview","group","length_min","patient_speech_min","n_silences","silences_per_min_patient_speech","median_s","mean_s","max_s","pct_lt_200ms","pct_200ms_2s","pct_gt_2s","pct_within_turn","pct_turn_initial","pct_outside_turn","pct_next_to_filled_pause","pct_psychiatrist_within_1s"];
+  return [h,...ORDER.flatMap(g=>DATA.filter(d=>d.g==g).map(d=>{const S=d.Sf,n=S.length,ps=d.P.reduce((a,p)=>a+p[1],0),pc=f=>n?S.filter(f).length/n*100:NaN;
+    return [d.id,d.g,d.T/60,ps/60,n,ps?n/(ps/60):NaN,d.med,n?S.reduce((a,s)=>a+s[1],0)/n:NaN,n?d.max:NaN,pc(s=>CL(s[1])==0),pc(s=>CL(s[1])==1),pc(s=>CL(s[1])==2),pc(s=>s[2]==0),pc(s=>s[2]==1),pc(s=>s[2]==2),pc(s=>s[3]>0),pc(s=>s[4]>0)]}))]}
+const EXP={
+  silCsv:()=>dl(fname("silences","csv"),toCsv([["interview","group","start_s","duration_s","duration_class","position","filled_pause","psychiatrist_speech_within_1s"],
+    ...DATA.flatMap(d=>d.Sf.map(s=>[d.id,d.g,s[0],s[1],CLC[CL(s[1])],POSC[s[2]],ADJC[s[3]],SPKC[s[4]]]))])),
+  listenCsv:()=>{const d=cur,r=[["interval","start_s","end_s","duration_s","duration_class","position","filled_pause","psychiatrist_speech_within_1s","counted_by_filter"]];
+    d.D.forEach(s=>r.push(["psychiatrist speech",s[0],s[0]+s[1],s[1]]));d.P.forEach(s=>r.push(["patient speech",s[0],s[0]+s[1],s[1]]));d.F.forEach(s=>r.push(["filled pause",s[0],s[0]+s[1],s[1]]));
+    d.S.forEach(s=>r.push(["patient silence",s[0],s[0]+s[1],s[1],CLC[CL(s[1])],POSC[s[2]],ADJC[s[3]],SPKC[s[4]],keep(s)?"yes":"no"]));
+    const body=r.slice(1).sort((a,b)=>a[1]-b[1]);dl(fname(d.id,"csv"),toCsv([r[0],...body]))},
+  ivCsv:()=>dl(fname("interviews","csv"),toCsv(ivRows())),
+  sensCsv:()=>{const r=[["min_duration_s","position_filter",...ORDER.flatMap(g=>["n_interviews_"+g,"median_of_interview_medians_s_"+g]),"kw_H_interviews","kw_df","kw_p_interviews","n_silences","kw_H_pooled","kw_log10_p_pooled"]];
+    sens().forEach(s=>{const pooled=kw(ORDER.map(g=>DATA.filter(d=>d.g==g).flatMap(d=>d.S.filter(x=>x[1]>=s.th-1e-9&&(FPOS<0||x[2]==FPOS)).map(x=>x[1])))),
+      n=DATA.reduce((a,d)=>a+d.S.filter(x=>x[1]>=s.th-1e-9&&(FPOS<0||x[2]==FPOS)).length,0);
+      r.push([s.th,FPOS<0?"all":POSC[FPOS],...ORDER.flatMap(g=>[s.ni[g],s.gm[g]]),s.r?s.r.H:NaN,s.r?s.r.df:NaN,s.p,n,pooled?pooled.H:NaN,pooled?pooled.lp/Math.LN10:NaN])});
+    dl(fname("threshold-sensitivity","csv"),toCsv(r))},
+  profCsv:()=>{const r=[["duration_s",...ORDER.flatMap(g=>DATA.filter(d=>d.g==g).map(d=>d.id)),...ORDER.map(g=>"group_"+g)]];
+    GX.forEach((lx,i)=>r.push([Math.pow(10,lx),...ORDER.flatMap(g=>DATA.filter(d=>d.g==g).map(d=>d.kde[i])),...ORDER.map(g=>GK[g][i])]));
+    dl(fname("density-curves","csv"),toCsv(r))},
+  ctxCsv:()=>{const r=[["dimension","category","series","series_type","n_silences","n_interviews","share_pct","p10_s","q25_s","median_s","q75_s","p90_s"]];
+    const SS=[{n:"all interviews",t:"all",ds:DATA},...ORDER.map(g=>({n:g,t:"group",ds:DATA.filter(d=>d.g==g)})),...ORDER.flatMap(g=>DATA.filter(d=>d.g==g).map(d=>({n:d.id,t:"interview ("+g+")",ds:[d]})))];
+    DIMS.forEach(dm=>dm.cats.forEach((c,ci)=>SS.forEach(se=>{const s=ctxStats(se.ds,dm.f,ci);r.push([dm.name,c,se.n,se.t,s.n,s.ni,s.share,s.p10,s.q25,s.med,s.q75,s.p90])})));
+    dl(fname("by-context","csv"),toCsv(r))},
+  timeCsv:()=>{const r=[["series","series_type","tenth","from_pct","to_pct","silences_per_min_patient_speech","median_s","pct_gt_2s"]];
+    const add=(n,t,tc)=>{for(let i=0;i<NB;i++)r.push([n,t,i+1,i*10,i*10+10,tc[0][i],tc[1][i],tc[2][i]])};
+    add("all interviews","all",tcGroup(DATA));ORDER.forEach(g=>add(g,"group",tcGroup(DATA.filter(d=>d.g==g))));ORDER.forEach(g=>DATA.filter(d=>d.g==g).forEach(d=>add(d.id,"interview ("+g+")",tcOf(d))));
+    dl(fname("over-the-interview","csv"),toCsv(r))},
+  listenPng:()=>exportPng([sc,mini],sizeListen,cur.id+"_listen","Listen · "+cur.id+" at "+fmtT(t)),
+  countPng:()=>exportPng([sw],initSwarm,mode?"count-interviews":"count-silences",mode?"One dot per interview":"One dot per silence"),
+  profPng:()=>exportPng([$("#profCv")],drawProf,"profiles_"+(pA.value||"groups"),"Profiles · "+(pA.value||"groups")+(pB.value?" vs "+pB.value:"")),
+  ctxPng:()=>exportPng([ctxCv],drawCtx,"by-context_"+(cA.value||"groups"),"Silences by context"),
+  timePng:()=>exportPng([timeCv],drawTime,"over-the-interview_"+(cA.value||"groups"),"Over the interview · "+TMN[tMet]),
+  skySvg:()=>{const cols=8,S=152,lab=20,gap=4,W=20+cols*(S+gap);let y=12;const parts=[];
+    ORDER.forEach(g=>{const ds=skyOrder(g);parts.push('<text x="10" y="'+(y+14)+'" fill="'+GC[g]+'" font-size="15" font-family="Helvetica,Arial,sans-serif">'+escX(GN[g])+' · '+ds.length+' interviews · '+ds.reduce((a,d)=>a+d.Sf.length,0)+' silences</text>');y+=30;
+      ds.forEach((d,i)=>{parts.push('<g transform="translate('+(10+(i%cols)*(S+gap))+','+(y+Math.floor(i/cols)*(S+lab))+')">'+clockSVG(d)+'<text x="'+S/2+'" y="'+(S+8)+'" text-anchor="middle" font-size="11" font-family="Helvetica,Arial,sans-serif" fill="'+TH.mute+'">'+escX(d.id)+' · '+d.Sf.length+'</text></g>')});
+      y+=Math.ceil(ds.length/cols)*(S+lab)+14});
+    parts.push('<text x="10" y="'+(y+8)+'" font-size="11" font-family="Helvetica,Arial,sans-serif" fill="'+TH.mute+'">The Shape of Silence · Constellation · '+escX(filterLabel())+' · spike length ∝ log duration; outer ring patient speech, inner ring psychiatrist speech</text>');
+    dl(fname("constellation","svg"),'<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+(y+24)+'" viewBox="0 0 '+W+' '+(y+24)+'"><rect width="100%" height="100%" fill="'+(cssVar("--bg")||TH.bg)+'"/>'+parts.join("")+'</svg>',"image/svg+xml")}};
+const closeExp=()=>$$(".expMenu").forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute("aria-expanded",false)});
+$$(".expBtn").forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,o=m.hidden;closeExp();m.hidden=!o;b.setAttribute("aria-expanded",o)});
+$$(".expMenu button").forEach(b=>b.onclick=e=>{e.stopPropagation();closeExp();pause();EXP[b.dataset.x]()});
+document.addEventListener("click",e=>{if(!e.target.closest(".exp"))closeExp()});
 
 /* ---------- layout ---------- */
 const closeHow=()=>{$$(".how").forEach(h=>h.hidden=true);$$(".howBtn").forEach(b=>b.setAttribute("aria-expanded",false))};
@@ -494,11 +888,12 @@ function applyTheme(name){TH=THEMES[name];GC=TH.gc;CC=TH.cc;PSY=TH.psy;PAT=TH.pa
   try{localStorage.setItem("sos-theme",name)}catch(e){}
   skyBuilt=false;if(view=="sky")buildSky();
   if(view=="count"){drawSwarm();writeCount()}
-  buildChips();if(view=="prof")drawProf();
+  buildChips();if(view=="prof")drawProf();if(view=="ctx")drawCtx();
   if(view=="listen")sizeListen();}
 $("#theme").onclick=()=>applyTheme(TH===THEMES.dark?"light":"dark");
 /* ---------- init ---------- */
-window.addEventListener("resize",()=>{if(view=="prof")drawProf();if(view=="listen")sizeListen();if(view=="count"){initSwarm()}});
+window.addEventListener("resize",()=>{if(view=="prof")drawProf();if(view=="ctx")drawCtx();if(view=="listen")sizeListen();if(view=="count"){initSwarm()}});
+applyFilter();
 t=cur.id=="AR_017"?2118:0;
 let saved="dark";try{saved=localStorage.getItem("sos-theme")||"dark"}catch(e){}
 if(/[?&]theme=light/.test(location.search))saved="light";
