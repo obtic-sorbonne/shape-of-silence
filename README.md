@@ -34,3 +34,6 @@ Nothing to install: open `index.html` in a browser (it also works offline), or v
 Developed by Motasem Alrahabi (ObTIC, Sorbonne Université), with AI-assisted components.
 
 This work was supported by the Fondation de l'Avenir, the Fondation de France and the PsyCARE project (ANR-18-RHUS-0014), funded by the "Investissements d'Avenir" programme.
+
+## Licence
+MIT © 2026 Motasem Alrahabi
